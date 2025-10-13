@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play - Prakruthi – The Vasudha Saviour</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --accent: #ff5722;
+            --text: #333;
+            --text-light: #666;
+            --background: #f9f9f9;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--background);
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.1) 0%, rgba(76, 175, 80, 0.1) 100%);
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.05) 0%, transparent 70%);
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-dark);
+            text-align: center;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+            z-index: -1;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Avatar Card Specific Styles */
+        .avatar-card {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar-card h3 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .avatar-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .avatar-selection {
+            margin: 1.5rem 0;
+        }
+
+        .avatar-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .avatar-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .avatar-btn.selected {
+            background-color: var(--secondary);
+            box-shadow: 0 4px 8px rgba(255, 152, 0, 0.3);
+        }
+
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+
+        /* Achievements Styles */
+        .achievement {
+            padding: 0.8rem;
+            margin-bottom: 0.8rem;
+            border-radius: 8px;
+            background-color: rgba(46, 125, 50, 0.05);
+            transition: var(--transition);
+        }
+
+        .achievement.unlocked {
+            background-color: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid var(--primary);
+        }
+
+        .achievement.locked {
+            background-color: rgba(0, 0, 0, 0.05);
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+
+        /* Level Bar Styles */
+        .level-bar {
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            border-radius: 6px;
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--primary-dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .challenge-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+            }
+
+            .nav-links li {
+                margin: 0 0.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+
+        /* Animation for sections */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Pulse animation for selected avatar */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 152, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 152, 0, 0);
+            }
+        }
+
+        .avatar-btn.selected {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Prakruthi</h1>
+                <p>The Vasudha Saviour</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="learn.html">Learn</a></li>
+                <li><a href="play.html">Play</a></li>
+                <li><a href="tasks.html">Tasks</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Gamification & Avatars</h2>
+                <p>Choose your eco-avatar and embark on an environmental adventure!</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Choose Your Avatar</h2>
+            <div class="content-grid">
+                <div class="card avatar-card" data-avatar="earth">
+                    <div class="avatar-icon">🌍</div>
+                    <h3>Earth Avatar</h3>
+                    <p>Master of soil and land conservation</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span id="earth-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="earth-progress"></div>
+                        </div>
+                    </div>
+                    <div class="avatar-selection">
+                        <button class="avatar-btn selected" data-avatar="earth">Select Earth</button>
+                    </div>
+                </div>
+                <div class="card avatar-card" data-avatar="water">
+                    <div class="avatar-icon">💧</div>
+                    <h3>Water Avatar</h3>
+                    <p>Guardian of rivers, lakes, and oceans</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span id="water-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="water-progress"></div>
+                        </div>
+                    </div>
+                    <div class="avatar-selection">
+                        <button class="avatar-btn" data-avatar="water">Select Water</button>
+                    </div>
+                </div>
+                <div class="card avatar-card" data-avatar="fire">
+                    <div class="avatar-icon">🔥</div>
+                    <h3>Fire Avatar</h3>
+                    <p>Champion of clean energy and climate action</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span id="fire-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="fire-progress"></div>
+                        </div>
+                    </div>
+                    <div class="avatar-selection">
+                        <button class="avatar-btn" data-avatar="fire">Select Fire</button>
+                    </div>
+                </div>
+                <div class="card avatar-card" data-avatar="air">
+                    <div class="avatar-icon">💨</div>
+                    <h3>Air Avatar</h3>
+                    <p>Protector of the skies and atmosphere</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span id="air-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="air-progress"></div>
+                        </div>
+                    </div>
+                    <div class="avatar-selection">
+                        <button class="avatar-btn" data-avatar="air">Select Air</button>
+                    </div>
+                </div>
+                <div class="card avatar-card" data-avatar="ether">
+                    <div class="avatar-icon">✨</div>
+                    <h3>Ether Avatar</h3>
+                    <p>Cosmic steward of space and sustainability</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span id="ether-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="ether-progress"></div>
+                        </div>
+                    </div>
+                    <div class="avatar-selection">
+                        <button class="avatar-btn" data-avatar="ether">Select Ether</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Progress Tracking</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Your Journey</h3>
+                    <p>Track your environmental impact and achievements</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Overall Progress</span>
+                            <span id="overall-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="overall-progress"></div>
+                        </div>
+                    </div>
+                    <p id="progress-text" style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">Complete learning modules and tasks to increase your progress!</p>
+                </div>
+                <div class="card">
+                    <h3>Achievements</h3>
+                    <p>Earn badges and unlock new features</p>
+                    <div id="achievements" style="margin-top: 1.5rem;">
+                        <div class="achievement locked" id="first-steps">🌱 First Steps - Complete your first learning module</div>
+                        <div class="achievement locked" id="eco-warrior">🌍 Eco Warrior - Reach 50% overall progress</div>
+                        <div class="achievement locked" id="planet-saver">⭐ Planet Saver - Complete all learning modules</div>
+                        <div class="achievement locked" id="avatar-master">🎭 Avatar Master - Try all five avatars</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Points & Level</h3>
+                    <p id="points-display" style="margin-bottom: 1rem;">Total Points: 0 | Level: 1</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Level Progress</span>
+                            <span id="level-percent">0%</span>
+                        </div>
+                        <div class="level-bar">
+                            <div class="level-fill" id="level-progress"></div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light;">Earn points by completing challenges and learning modules</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Quick Actions</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Daily Challenge</h3>
+                    <p>Complete today's environmental task</p>
+                    <button class="btn-primary" id="daily-challenge" style="margin-top: 1rem;">Start Challenge</button>
+                </div>
+                <div class="card">
+                    <h3>Virtual Lab</h3>
+                    <p>Conduct safe, interactive experiments</p>
+                    <button class="btn-primary" style="margin-top: 1rem;">Enter Lab</button>
+                </div>
+                <div class="card">
+                    <h3>Eco-Quiz</h3>
+                    <p>Test your environmental knowledge</p>
+                    <button class="btn-primary" style="margin-top: 1rem;">Take Quiz</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Daily Challenge Modal -->
+    <div class="modal" id="challenge-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Today's Challenge</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="challenge-icon">🌱</div>
+                <h4 id="challenge-title">Daily Environmental Challenge</h4>
+                <p id="challenge-description">Complete this task to earn points and help the environment!</p>
+                <div style="margin: 1.5rem 0;">
+                    <button class="btn-primary" id="accept-challenge">Accept Challenge</button>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-light);">Reward: 10 points</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Prakruthi – The Vasudha Saviour. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // API configuration
+        const API_BASE_URL = 'http://localhost:8001/api';
+
+        // Store authentication token
+        let authToken = localStorage.getItem('authToken');
+        let currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+
+        // Daily challenges
+        const dailyChallenges = [
+            {
+                title: "Reduce Plastic Usage",
+                description: "Use a reusable water bottle or coffee cup instead of single-use plastic today.",
+                points: 10
+            },
+            {
+                title: "Energy Conservation",
+                description: "Turn off unnecessary lights and electronics for at least one hour today.",
+                points: 15
+            },
+            {
+                title: "Waste Reduction",
+                description: "Properly sort and recycle at least 5 items that would otherwise go to landfill.",
+                points: 12
+            },
+            {
+                title: "Water Conservation",
+                description: "Reduce your shower time by 2 minutes or fix a dripping faucet.",
+                points: 8
+            },
+            {
+                title: "Green Transportation",
+                description: "Walk, bike, or use public transportation instead of driving for one trip.",
+                points: 20
+            }
+        ];
+
+        // API helper functions
+        async function apiRequest(endpoint, options = {}) {
+            const url = `${API_BASE_URL}${endpoint}`;
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                },
+                ...options
+            };
+
+            if (authToken) {
+                config.headers['Authorization'] = `Token ${authToken}`;
+            }
+
+            try {
+                const response = await fetch(url, config);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error('API request failed:', error);
+                throw error;
+            }
+        }
+
+        // Load user progress
+        async function loadUserProgress() {
+            if (!authToken) {
+                // Show default progress for non-logged in users
+                document.querySelectorAll('.progress-fill').forEach(el => {
+                    el.style.width = '0%';
+                });
+                document.querySelectorAll('[id$="-percent"]').forEach(el => {
+                    el.textContent = '0%';
+                });
+                document.getElementById('overall-progress').style.width = '0%';
+                document.getElementById('overall-percent').textContent = '0%';
+                return;
+            }
+
+            try {
+                const data = await apiRequest('/progress/');
+                let totalProgress = 0;
+                let progressCount = 0;
+
+                data.forEach(progress => {
+                    const progressElement = document.getElementById(`${progress.avatar_type}-progress`);
+                    const percentElement = document.getElementById(`${progress.avatar_type}-percent`);
+                    if (progressElement && percentElement) {
+                        progressElement.style.width = `${progress.progress_percentage}%`;
+                        percentElement.textContent = `${progress.progress_percentage}%`;
+                        totalProgress += progress.progress_percentage;
+                        progressCount++;
+                    }
+                });
+
+                // Update overall progress
+                if (progressCount > 0) {
+                    const overallProgress = Math.round(totalProgress / progressCount);
+                    document.getElementById('overall-progress').style.width = `${overallProgress}%`;
+                    document.getElementById('overall-percent').textContent = `${overallProgress}%`;
+                    document.getElementById('progress-text').textContent = `Overall Progress: ${overallProgress}%`;
+                }
+
+                // Update achievements
+                updateAchievements(totalProgress, progressCount);
+
+            } catch (error) {
+                console.error('Failed to load progress:', error);
+            }
+        }
+
+        // Update achievements based on progress
+        function updateAchievements(totalProgress, progressCount) {
+            const firstSteps = document.getElementById('first-steps');
+            const ecoWarrior = document.getElementById('eco-warrior');
+            const planetSaver = document.getElementById('planet-saver');
+            const avatarMaster = document.getElementById('avatar-master');
+
+            if (progressCount > 0) {
+                firstSteps.classList.remove('locked');
+                firstSteps.classList.add('unlocked');
+            }
+
+            if (totalProgress >= 250) { // 50% average across 5 avatars
+                ecoWarrior.classList.remove('locked');
+                ecoWarrior.classList.add('unlocked');
+            }
+
+            if (totalProgress >= 500) { // 100% average across 5 avatars
+                planetSaver.classList.remove('locked');
+                planetSaver.classList.add('unlocked');
+            }
+
+            // Check if user has tried all avatars (simplified logic)
+            if (progressCount >= 5) {
+                avatarMaster.classList.remove('locked');
+                avatarMaster.classList.add('unlocked');
+            }
+        }
+
+        // Update progress when avatar is selected
+        async function updateProgress(avatarType, progressValue) {
+            if (!authToken) {
+                showNotification('Please log in to save your progress', 'info');
+                return;
+            }
+
+            try {
+                await apiRequest('/progress/update_progress/', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        avatar_type: avatarType,
+                        progress_percentage: progressValue
+                    })
+                });
+                loadUserProgress();
+            } catch (error) {
+                console.error('Failed to update progress:', error);
+            }
+        }
+
+        // Load user points and level
+        async function loadUserStats() {
+            if (!currentUser) {
+                return;
+            }
+
+            try {
+                // Get updated user data from API
+                const userData = await apiRequest('/users/');
+                const user = userData.find(u => u.id === currentUser.id);
+
+                if (user) {
+                    document.getElementById('points-display').textContent = `Total Points: ${user.total_points || 0} | Level: ${user.level || 1}`;
+
+                    // Update level progress (assuming 100 points per level)
+                    const levelProgress = user.total_points ? (user.total_points % 100) : 0;
+                    document.getElementById('level-progress').style.width = `${levelProgress}%`;
+                    document.getElementById('level-percent').textContent = `${levelProgress}%`;
+                }
+            } catch (error) {
+                console.error('Failed to load user stats:', error);
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#4CAF50' : '#2196F3'};
+                color: white;
+                padding: 12px 20px;
+                border-radius: 5px;
+                z-index: 1000;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Show daily challenge modal
+        function showDailyChallenge() {
+            const modal = document.getElementById('challenge-modal');
+            const challenge = dailyChallenges[Math.floor(Math.random() * dailyChallenges.length)];
+            
+            document.getElementById('challenge-title').textContent = challenge.title;
+            document.getElementById('challenge-description').textContent = challenge.description;
+            
+            modal.classList.add('active');
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserProgress();
+            loadUserStats();
+
+            // Set up intersection observer for section animations
+            const sections = document.querySelectorAll('.section');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Avatar selection functionality
+            const avatarButtons = document.querySelectorAll('.avatar-btn');
+            avatarButtons.forEach(button => {
+                button.addEventListener('click', async () => {
+                    // Remove selected class from all buttons
+                    avatarButtons.forEach(btn => btn.classList.remove('selected'));
+
+                    // Add selected class to clicked button
+                    button.classList.add('selected');
+
+                    // Update progress bar based on avatar selection
+                    const avatarType = button.dataset.avatar;
+                    let progress = 0;
+
+                    switch(avatarType) {
+                        case 'earth':
+                            progress = 20;
+                            break;
+                        case 'water':
+                            progress = 40;
+                            break;
+                        case 'fire':
+                            progress = 60;
+                            break;
+                        case 'air':
+                            progress = 80;
+                            break;
+                        case 'ether':
+                            progress = 100;
+                            break;
+                    }
+
+                    // Update local progress bar
+                    const progressFill = document.getElementById(`${avatarType}-progress`);
+                    const percentElement = document.getElementById(`${avatarType}-percent`);
+                    progressFill.style.width = `${progress}%`;
+                    percentElement.textContent = `${progress}%`;
+
+                    // Update server-side progress
+                    await updateProgress(avatarType, progress);
+
+                    showNotification(`You selected the ${avatarType} avatar! Your progress is now ${progress}%.`);
+                });
+            });
+
+            // Daily challenge functionality
+            document.getElementById('daily-challenge').addEventListener('click', showDailyChallenge);
+
+            // Accept challenge button
+            document.getElementById('accept-challenge').addEventListener('click', () => {
+                document.getElementById('challenge-modal').classList.remove('active');
+                showNotification('Challenge accepted! Complete the task to earn points.', 'success');
+            });
+
+            // Close modal when close button is clicked
+            document.querySelector('.close-modal').addEventListener('click', () => {
+                document.getElementById('challenge-modal').classList.remove('active');
+            });
+
+            // Close modal when clicking outside
+            document.getElementById('challenge-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'challenge-modal') {
+                    document.getElementById('challenge-modal').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
