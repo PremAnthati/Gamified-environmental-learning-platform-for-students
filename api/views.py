@@ -1,6 +1,7 @@
 from django.contrib.auth import authenticate, get_user_model
 from django.shortcuts import get_object_or_404
 from rest_framework import status, viewsets
+from rest_framework.authentication import SessionAuthentication, TokenAuthentication
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
@@ -20,7 +21,13 @@ from .serializers import (
 User = get_user_model()
 
 
-class UserViewSet(viewsets.ViewSet):
+class LegacyView:
+    authentication_classes = [TokenAuthentication, SessionAuthentication]
+    pagination_class = None
+    filter_backends = []
+
+
+class UserViewSet(LegacyView, viewsets.ViewSet):
     @action(detail=False, methods=["post"], permission_classes=[AllowAny])
     def register(self, request):
         serializer = UserSerializer(data=request.data)
@@ -38,7 +45,9 @@ class UserViewSet(viewsets.ViewSet):
         serializer.is_valid(raise_exception=True)
         user = authenticate(request=request, **serializer.validated_data)
         if user is None:
-            return Response({"error": "Invalid credentials"}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response(
+                {"error": "Invalid credentials"}, status=status.HTTP_401_UNAUTHORIZED
+            )
         token, _ = Token.objects.get_or_create(user=user)
         return Response({"user": UserSerializer(user).data, "token": token.key})
 
@@ -56,14 +65,14 @@ class UserViewSet(viewsets.ViewSet):
         return Response({"message": "Profile updated"})
 
 
-class ProgressViewSet(viewsets.ReadOnlyModelViewSet):
+class ProgressViewSet(LegacyView, viewsets.ReadOnlyModelViewSet):
     serializer_class = ProgressSerializer
 
     def get_queryset(self):
         return Progress.objects.filter(user=self.request.user).order_by("pk")
 
 
-class TaskViewSet(viewsets.ModelViewSet):
+class TaskViewSet(LegacyView, viewsets.ModelViewSet):
     queryset = Task.objects.filter(is_active=True).order_by("pk")
     serializer_class = TaskSerializer
 
@@ -72,18 +81,24 @@ class TaskViewSet(viewsets.ModelViewSet):
         return [permission()]
 
 
-class UserTaskViewSet(viewsets.ReadOnlyModelViewSet):
+class UserTaskViewSet(LegacyView, viewsets.ReadOnlyModelViewSet):
     serializer_class = UserTaskSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return UserTask.objects.filter(user=self.request.user).select_related("task").order_by("pk")
+        return (
+            UserTask.objects.filter(user=self.request.user)
+            .select_related("task")
+            .order_by("pk")
+        )
 
     @action(detail=False, methods=["post"])
     def complete_task(self, request):
         serializer = TaskSubmissionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        task = get_object_or_404(Task, pk=serializer.validated_data["task_id"], is_active=True)
+        task = get_object_or_404(
+            Task, pk=serializer.validated_data["task_id"], is_active=True
+        )
         submission, created = UserTask.objects.get_or_create(
             user=request.user,
             task=task,
@@ -95,12 +110,17 @@ class UserTaskViewSet(viewsets.ReadOnlyModelViewSet):
         )
 
 
-class LeaderboardViewSet(viewsets.ViewSet):
+class LeaderboardViewSet(LegacyView, viewsets.ViewSet):
     def list(self, request):
         users = (
             User.objects.filter(is_active=True, userprofile__isnull=False)
             .order_by("-userprofile__total_points", "pk")
-            .values("username", "userprofile__avatar", "userprofile__total_points", "userprofile__level")[:10]
+            .values(
+                "username",
+                "userprofile__avatar",
+                "userprofile__total_points",
+                "userprofile__level",
+            )[:10]
         )
         return Response(
             [
