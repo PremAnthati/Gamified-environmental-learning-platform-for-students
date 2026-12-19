@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn - Prakruthi – The Vasudha Saviour</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --accent: #ff5722;
+            --text: #333;
+            --text-light: #666;
+            --background: #f9f9f9;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--background);
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.1) 0%, rgba(76, 175, 80, 0.1) 100%);
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.05) 0%, transparent 70%);
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-dark);
+            text-align: center;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+            z-index: -1;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Learning Card Specific Styles */
+        .learning-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .learning-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+
+        .element-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--primary-dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .module-list {
+            list-style: none;
+        }
+
+        .module-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .module-item:hover {
+            background-color: rgba(46, 125, 50, 0.05);
+        }
+
+        .module-item:last-child {
+            border-bottom: none;
+        }
+
+        .module-info h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .module-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .module-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-complete {
+            color: var(--primary);
+        }
+
+        .status-incomplete {
+            color: var(--text-light);
+        }
+
+        .module-action {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+            }
+
+            .nav-links li {
+                margin: 0 0.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+
+        /* Animation for sections */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Prakruthi</h1>
+                <p>The Vasudha Saviour</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="learn.html">Learn</a></li>
+                <li><a href="play.html">Play</a></li>
+                <li><a href="tasks.html">Tasks</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Environmental Learning</h2>
+                <p>Explore the five elements and sustainable development through interactive learning modules.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Panchabhootas - The Five Elements</h2>
+            <div class="content-grid">
+                <div class="card learning-card" data-element="earth">
+                    <div class="element-icon">🌍</div>
+                    <h3>Earth (Prithvi)</h3>
+                    <p>Learn about soil conservation, deforestation, and sustainable agriculture.</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span id="earth-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="earth-progress"></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary learn-btn" data-element="earth">Start Learning</button>
+                </div>
+                <div class="card learning-card" data-element="water">
+                    <div class="element-icon">💧</div>
+                    <h3>Water (Jal)</h3>
+                    <p>Understand water conservation, pollution, and sustainable water management.</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span id="water-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="water-progress"></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary learn-btn" data-element="water">Start Learning</button>
+                </div>
+                <div class="card learning-card" data-element="fire">
+                    <div class="element-icon">🔥</div>
+                    <h3>Fire (Agni)</h3>
+                    <p>Explore renewable energy, climate change, and sustainable technologies.</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span id="fire-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="fire-progress"></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary learn-btn" data-element="fire">Start Learning</button>
+                </div>
+                <div class="card learning-card" data-element="air">
+                    <div class="element-icon">💨</div>
+                    <h3>Air (Vayu)</h3>
+                    <p>Study air pollution, greenhouse gases, and clean air initiatives.</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span id="air-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="air-progress"></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary learn-btn" data-element="air">Start Learning</button>
+                </div>
+                <div class="card learning-card" data-element="ether">
+                    <div class="element-icon">✨</div>
+                    <h3>Ether (Akash)</h3>
+                    <p>Learn about space sustainability and cosmic environmental awareness.</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span id="ether-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="ether-progress"></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary learn-btn" data-element="ether">Start Learning</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Sustainable Development Goals</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Goal 3: Good Health</h3>
+                    <p>Environmental factors affecting human health and well-being.</p>
+                    <button class="btn-primary">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Goal 6: Clean Water</h3>
+                    <p>Ensuring availability and sustainable management of water resources.</p>
+                    <button class="btn-primary">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Goal 7: Clean Energy</h3>
+                    <p>Access to affordable, reliable, sustainable energy for all.</p>
+                    <button class="btn-primary">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Goal 13: Climate Action</h3>
+                    <p>Taking urgent action to combat climate change and its impacts.</p>
+                    <button class="btn-primary">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Goal 14: Life Below Water</h3>
+                    <p>Conserve and sustainably use oceans, seas and marine resources.</p>
+                    <button class="btn-primary">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Goal 15: Life on Land</h3>
+                    <p>Protect, restore and promote sustainable use of terrestrial ecosystems.</p>
+                    <button class="btn-primary">Learn More</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Learning Module Modal -->
+    <div class="modal" id="learning-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Learning Modules</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul class="module-list" id="module-list">
+                    <!-- Modules will be populated dynamically -->
+                </ul>
+                <div class="module-action">
+                    <button class="btn-primary" id="start-module">Start Selected Module</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Prakruthi – The Vasudha Saviour. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // API configuration
+        const API_BASE_URL = '/api';
+
+        // Store authentication token
+        let authToken = localStorage.getItem('authToken');
+        let currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+
+        // Learning modules data
+        const learningModules = {
+            earth: [
+                { id: 1, title: "Soil Conservation", description: "Learn techniques to preserve and improve soil quality", duration: "15 min", completed: false },
+                { id: 2, title: "Deforestation Impact", description: "Understand the effects of deforestation on ecosystems", duration: "20 min", completed: false },
+                { id: 3, title: "Sustainable Agriculture", description: "Explore eco-friendly farming practices", duration: "25 min", completed: false },
+                { id: 4, title: "Land Restoration", description: "Methods to restore degraded land", duration: "18 min", completed: false }
+            ],
+            water: [
+                { id: 1, title: "Water Conservation", description: "Techniques to save and preserve water", duration: "15 min", completed: false },
+                { id: 2, title: "Water Pollution", description: "Sources and effects of water contamination", duration: "20 min", completed: false },
+                { id: 3, title: "Sustainable Water Management", description: "Managing water resources responsibly", duration: "22 min", completed: false },
+                { id: 4, title: "Ocean Conservation", description: "Protecting marine ecosystems", duration: "18 min", completed: false }
+            ],
+            fire: [
+                { id: 1, title: "Renewable Energy", description: "Solar, wind, and other sustainable energy sources", duration: "20 min", completed: false },
+                { id: 2, title: "Climate Change", description: "Causes and effects of global warming", duration: "25 min", completed: false },
+                { id: 3, title: "Sustainable Technologies", description: "Innovations for a greener future", duration: "22 min", completed: false },
+                { id: 4, title: "Energy Efficiency", description: "Reducing energy consumption", duration: "15 min", completed: false }
+            ],
+            air: [
+                { id: 1, title: "Air Pollution", description: "Sources and impacts of air contamination", duration: "18 min", completed: false },
+                { id: 2, title: "Greenhouse Gases", description: "Understanding the greenhouse effect", duration: "20 min", completed: false },
+                { id: 3, title: "Clean Air Initiatives", description: "Programs and policies for better air quality", duration: "22 min", completed: false },
+                { id: 4, title: "Indoor Air Quality", description: "Maintaining healthy air in homes and buildings", duration: "15 min", completed: false }
+            ],
+            ether: [
+                { id: 1, title: "Space Sustainability", description: "Preserving the space environment", duration: "20 min", completed: false },
+                { id: 2, title: "Cosmic Environmental Awareness", description: "Understanding our place in the cosmos", duration: "22 min", completed: false },
+                { id: 3, title: "Astro-ecology", description: "Ecological principles applied to space", duration: "25 min", completed: false },
+                { id: 4, title: "Space Debris Management", description: "Addressing the issue of space junk", duration: "18 min", completed: false }
+            ]
+        };
+
+        // API helper functions
+        async function apiRequest(endpoint, options = {}) {
+            const url = `${API_BASE_URL}${endpoint}`;
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                },
+                ...options
+            };
+
+            if (authToken) {
+                config.headers['Authorization'] = `Token ${authToken}`;
+            }
+
+            try {
+                const response = await fetch(url, config);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error('API request failed:', error);
+                throw error;
+            }
+        }
+
+        // Load user progress
+        async function loadUserProgress() {
+            if (!authToken) {
+                // Show default progress for non-logged in users
+                document.querySelectorAll('.progress-fill').forEach(el => {
+                    el.style.width = '0%';
+                });
+                document.querySelectorAll('[id$="-percent"]').forEach(el => {
+                    el.textContent = '0%';
+                });
+                return;
+            }
+
+            try {
+                const data = await apiRequest('/progress/');
+                data.forEach(progress => {
+                    const progressElement = document.getElementById(`${progress.avatar_type}-progress`);
+                    const percentElement = document.getElementById(`${progress.avatar_type}-percent`);
+                    if (progressElement && percentElement) {
+                        progressElement.style.width = `${progress.progress_percentage}%`;
+                        percentElement.textContent = `${progress.progress_percentage}%`;
+                    }
+                });
+            } catch (error) {
+                console.error('Failed to load progress:', error);
+            }
+        }
+
+        // Update progress when learning
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#4CAF50' : '#2196F3'};
+                color: white;
+                padding: 12px 20px;
+                border-radius: 5px;
+                z-index: 1000;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Open learning modal
+        function openLearningModal(element) {
+            const modal = document.getElementById('learning-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const moduleList = document.getElementById('module-list');
+            
+            // Set modal title
+            modalTitle.textContent = `${element.charAt(0).toUpperCase() + element.slice(1)} Learning Modules`;
+            
+            // Populate module list
+            moduleList.innerHTML = '';
+            learningModules[element].forEach(module => {
+                const moduleItem = document.createElement('li');
+                moduleItem.className = 'module-item';
+                moduleItem.innerHTML = `
+                    <div class="module-info">
+                        <h4>${module.title}</h4>
+                        <p>${module.description} • ${module.duration}</p>
+                    </div>
+                    <div class="module-status">
+                        <span class="${module.completed ? 'status-complete' : 'status-incomplete'}">
+                            ${module.completed ? '✓ Completed' : '○ Incomplete'}
+                        </span>
+                    </div>
+                `;
+                moduleList.appendChild(moduleItem);
+            });
+            
+            // Show modal
+            modal.classList.add('active');
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserProgress();
+
+            // Set up intersection observer for section animations
+            const sections = document.querySelectorAll('.section');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Add click handlers for learning buttons
+            const learnButtons = document.querySelectorAll('.learn-btn');
+            learnButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const element = button.dataset.element;
+                    openLearningModal(element);
+                });
+            });
+
+            // Close modal when close button is clicked
+            document.querySelector('.close-modal').addEventListener('click', () => {
+                document.getElementById('learning-modal').classList.remove('active');
+            });
+
+            // Close modal when clicking outside
+            document.getElementById('learning-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'learning-modal') {
+                    document.getElementById('learning-modal').classList.remove('active');
+                }
+            });
+
+            const startModule = document.getElementById('start-module');
+            startModule.disabled = true;
+            startModule.textContent = 'Lesson tracking unavailable in this preview';
+        });
+    </script>
+</body>
+</html>

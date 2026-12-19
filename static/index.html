@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prakruthi – The Vasudha Saviour</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --accent: #ff5722;
+            --text: #333;
+            --text-light: #666;
+            --background: #f9f9f9;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--background);
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.1) 0%, rgba(76, 175, 80, 0.1) 100%);
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.05) 0%, transparent 70%);
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--text-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-dark);
+            text-align: center;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+            z-index: -1;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Authentication Styles */
+        #auth-section {
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .auth-form.active {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 500px;
+        }
+
+        .auth-form h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+            outline: none;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .toggle-auth {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .toggle-auth:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        #user-info {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        #user-info.active {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 500px;
+        }
+
+        #user-greeting {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: block;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .user-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .user-actions a {
+            text-align: center;
+        }
+
+        #guest-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Avatar Selection */
+        .avatar-selection {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .avatar-btn {
+            background-color: #f0f0f0;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .avatar-btn.selected {
+            border-color: var(--primary);
+            background-color: rgba(46, 125, 50, 0.1);
+            transform: scale(1.1);
+        }
+
+        .avatar-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .leader-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .leader-item:hover {
+            background-color: rgba(46, 125, 50, 0.05);
+        }
+
+        .leader-item:last-child {
+            border-bottom: none;
+        }
+
+        .rank {
+            font-weight: 700;
+            color: var(--primary);
+            width: 30px;
+            text-align: center;
+        }
+
+        .name {
+            flex: 1;
+            margin: 0 1rem;
+        }
+
+        .score {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+            }
+
+            .nav-links li {
+                margin: 0 0.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation for sections */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Prakruthi</h1>
+                <p>The Vasudha Saviour</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="learn.html">Learn</a></li>
+                <li><a href="play.html">Play</a></li>
+                <li><a href="tasks.html">Tasks</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Welcome to Prakruthi</h2>
+                <p>Embark on a journey to save our planet through fun, educational games and real-life environmental activities.</p>
+                
+                <div id="auth-section">
+                    <!-- Login Form -->
+                    <div id="login-form" class="auth-form">
+                        <h3>Login to Your Account</h3>
+                        <div class="form-group">
+                            <label for="login-username">Username</label>
+                            <input type="text" id="login-username" class="form-control" placeholder="Enter your username">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" class="form-control" placeholder="Enter your password">
+                        </div>
+                        <div class="form-actions">
+                            <button id="login-btn" class="btn-primary">Login</button>
+                            <button id="show-register" class="toggle-auth">Don't have an account? Register</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Register Form -->
+                    <div id="register-form" class="auth-form">
+                        <h3>Create an Account</h3>
+                        <div class="form-group">
+                            <label for="register-username">Username</label>
+                            <input type="text" id="register-username" class="form-control" placeholder="Choose a username">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" class="form-control" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" class="form-control" placeholder="Create a password">
+                        </div>
+                        <div class="form-actions">
+                            <button id="register-btn" class="btn-primary">Register</button>
+                            <button id="show-login" class="toggle-auth">Already have an account? Login</button>
+                        </div>
+                    </div>
+                    
+                    <!-- User Info -->
+                    <div id="user-info" class="auth-form">
+                        <span id="user-greeting"></span>
+                        <div class="user-actions">
+                            <a href="learn.html" class="btn-primary">Start Learning</a>
+                            <a href="play.html" class="btn-primary">Play & Progress</a>
+                            <a href="tasks.html" class="btn-primary">View Tasks</a>
+                            <a href="leaderboard.html" class="btn-primary">Leaderboard</a>
+                        </div>
+                        <button id="logout-btn" class="btn-secondary" style="margin-top: 1rem;">Logout</button>
+                    </div>
+                    
+                    <!-- Show Auth Button -->
+                    <div id="show-auth-container" style="text-align: center;">
+                        <button id="show-auth" class="btn-primary">Login / Register</button>
+                    </div>
+                </div>
+                
+                <div id="guest-actions">
+                    <a href="learn.html" class="btn-secondary">Browse Learning</a>
+                    <a href="leaderboard.html" class="btn-secondary">View Leaderboard</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="learn" class="section">
+            <h2>Environmental Learning</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Panchabhootas</h3>
+                    <p>Explore the five elements: Earth, Water, Fire, Air, and Ether.</p>
+                    <a href="learn.html#panchabhootas" class="btn-primary">Learn More</a>
+                </div>
+                <div class="card">
+                    <h3>Sustainable Development</h3>
+                    <p>Learn about eco-friendly practices and green technologies.</p>
+                    <a href="learn.html#sustainable" class="btn-primary">Learn More</a>
+                </div>
+                <div class="card">
+                    <h3>Virtual Experiments</h3>
+                    <p>Conduct safe, interactive experiments in a virtual lab.</p>
+                    <a href="learn.html#experiments" class="btn-primary">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="play" class="section">
+            <h2>Gamification</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>3D Avatars</h3>
+                    <p>Create and customize your eco-avatar.</p>
+                    <div class="avatar-selection">
+                        <button class="avatar-btn" data-avatar="earth"><i class="fas fa-globe-asia"></i></button>
+                        <button class="avatar-btn" data-avatar="water"><i class="fas fa-tint"></i></button>
+                        <button class="avatar-btn" data-avatar="fire"><i class="fas fa-fire"></i></button>
+                        <button class="avatar-btn" data-avatar="air"><i class="fas fa-wind"></i></button>
+                        <button class="avatar-btn" data-avatar="ether"><i class="fas fa-cloud"></i></button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your environmental impact and achievements.</p>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p style="text-align: center; margin-top: 0.5rem; font-size: 0.9rem;" id="progress-text">0% Complete</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Rewards</h3>
+                    <p>Earn badges and points for completing tasks.</p>
+                    <a href="play.html#rewards" class="btn-primary">View Rewards</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="tasks" class="section">
+            <h2>Real-Life Tasks</h2>
+            <div id="tasks-container" class="content-grid">
+                <!-- Tasks will be loaded dynamically -->
+            </div>
+        </section>
+
+        <section id="leaderboard" class="section leaderboard">
+            <h2>Leaderboard</h2>
+            <div class="leaderboard-content">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Prakruthi – The Vasudha Saviour. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/escape-html.js"></script>
+    <script>
+        // API configuration
+        const API_BASE_URL = '/api';
+
+        // Store authentication token
+        let authToken = localStorage.getItem('authToken');
+
+        // API helper functions
+        async function apiRequest(endpoint, options = {}) {
+            const url = `${API_BASE_URL}${endpoint}`;
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                },
+                ...options
+            };
+
+            if (authToken) {
+                config.headers['Authorization'] = `Token ${authToken}`;
+            }
+
+            const response = await fetch(url, config);
+            return response.json();
+        }
+
+        // Authentication functions
+        async function registerUser(username, email, password) {
+            try {
+                console.log('Registering user:', username);
+                const response = await fetch(`${API_BASE_URL}/users/register/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+                console.log('Register response:', response.status, data);
+
+                if (response.ok && data.token) {
+                    authToken = data.token;
+                    localStorage.setItem('authToken', authToken);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    return { success: true, user: data.user };
+                }
+                return { success: false, error: data };
+            } catch (error) {
+                console.error('Register error:', error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        async function loginUser(username, password) {
+            try {
+                console.log('Logging in user:', username);
+                const response = await fetch(`${API_BASE_URL}/users/login/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+                console.log('Login response:', response.status, data);
+
+                if (response.ok && data.token) {
+                    authToken = data.token;
+                    localStorage.setItem('authToken', authToken);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    console.log('Login successful, token stored:', authToken.substring(0, 20) + '...');
+                    return { success: true, user: data.user };
+                }
+                return { success: false, error: data };
+            } catch (error) {
+                console.error('Login error:', error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        function logoutUser() {
+            authToken = null;
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('user');
+        }
+
+        // Load leaderboard data
+        async function loadLeaderboard() {
+            const leaderboardContent = document.querySelector('.leaderboard-content');
+            if (!authToken) {
+                leaderboardContent.textContent = 'Sign in to view the leaderboard.';
+                return;
+            }
+            try {
+                const data = await apiRequest('/leaderboard/');
+                leaderboardContent.innerHTML = '';
+
+                if (data.length === 0) {
+                    leaderboardContent.textContent = 'No rankings are available yet.';
+                }
+                data.forEach(item => {
+                    const leaderItem = document.createElement('div');
+                    leaderItem.className = 'leader-item';
+                    leaderItem.innerHTML = `
+                        <span class="rank">${item.rank}</span>
+                        <span class="name">${escapeHTML(item.username)}</span>
+                        <span class="score">${item.total_points} pts</span>
+                    `;
+                    leaderboardContent.appendChild(leaderItem);
+                });
+            } catch (error) {
+                leaderboardContent.textContent = 'Could not load rankings.';
+            }
+        }
+
+        // Load tasks data
+        async function loadTasks() {
+            try {
+                const data = await apiRequest('/tasks/');
+                const tasksContainer = document.getElementById('tasks-container');
+                tasksContainer.innerHTML = '';
+
+                // Show only first 3 tasks on homepage
+                const tasksToShow = data.slice(0, 3);
+
+                tasksToShow.forEach(task => {
+                    const taskCard = document.createElement('div');
+                    taskCard.className = 'card';
+                    taskCard.innerHTML = `
+                        <h3>${escapeHTML(task.title)}</h3>
+                        <p>${escapeHTML(task.description)}</p>
+                        <a href="tasks.html" class="btn-primary">Get Involved</a>
+                    `;
+                    tasksContainer.appendChild(taskCard);
+                });
+
+                if (tasksToShow.length === 0) {
+                    tasksContainer.textContent = 'No tasks are available yet.';
+                }
+            } catch (error) {
+                document.getElementById('tasks-container').textContent = 'Could not load tasks.';
+            }
+        }
+
+        // Load user progress
+        async function loadUserProgress() {
+            if (!authToken) return;
+
+            try {
+                const data = await apiRequest('/progress/');
+                const progressFill = document.getElementById('progress-fill');
+                const progressText = document.getElementById('progress-text');
+
+                // Calculate total progress
+                const totalProgress = data.reduce((sum, progress) => sum + progress.progress_percentage, 0);
+                const averageProgress = data.length > 0 ? Math.round(totalProgress / data.length) : 0;
+
+                progressFill.style.width = `${averageProgress}%`;
+                progressText.textContent = `${averageProgress}% Complete`;
+            } catch (error) {
+                console.error('Failed to load progress:', error);
+                if (error.message.includes('401')) {
+                    // Token invalid, logout
+                    logoutUser();
+                    showAuthButton();
+                }
+            }
+        }
+
+        // Authentication UI functions
+        function showLoginForm() {
+            document.getElementById('login-form').classList.add('active');
+            document.getElementById('register-form').classList.remove('active');
+            document.getElementById('user-info').classList.remove('active');
+            document.getElementById('show-auth-container').style.display = 'none';
+            document.getElementById('guest-actions').style.display = 'none';
+        }
+
+        function showRegisterForm() {
+            document.getElementById('register-form').classList.add('active');
+            document.getElementById('login-form').classList.remove('active');
+            document.getElementById('user-info').classList.remove('active');
+            document.getElementById('show-auth-container').style.display = 'none';
+            document.getElementById('guest-actions').style.display = 'none';
+        }
+
+        function showUserInfo(user) {
+            document.getElementById('user-info').classList.add('active');
+            document.getElementById('login-form').classList.remove('active');
+            document.getElementById('register-form').classList.remove('active');
+            document.getElementById('show-auth-container').style.display = 'none';
+            document.getElementById('guest-actions').style.display = 'none';
+            document.getElementById('user-greeting').textContent = `Welcome, ${user.username}!`;
+        }
+
+        function showAuthButton() {
+            document.getElementById('login-form').classList.remove('active');
+            document.getElementById('register-form').classList.remove('active');
+            document.getElementById('user-info').classList.remove('active');
+            document.getElementById('show-auth-container').style.display = 'block';
+            document.getElementById('guest-actions').style.display = 'flex';
+        }
+
+        function setSelectedAvatar(avatar) {
+            const avatarButtons = document.querySelectorAll('.avatar-btn');
+            avatarButtons.forEach(button => {
+                if (button.dataset.avatar === avatar) {
+                    button.classList.add('selected');
+                } else {
+                    button.classList.remove('selected');
+                }
+            });
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const storedUser = localStorage.getItem('user');
+            if (storedUser && authToken) {
+                const user = JSON.parse(storedUser);
+                showUserInfo(user);
+                setSelectedAvatar(user.profile.avatar);
+            } else {
+                showAuthButton();
+            }
+
+            loadLeaderboard();
+            loadTasks();
+            loadUserProgress();
+
+            // Authentication event listeners
+            document.getElementById('show-auth').addEventListener('click', showLoginForm);
+            document.getElementById('show-register').addEventListener('click', showRegisterForm);
+            document.getElementById('show-login').addEventListener('click', showLoginForm);
+
+            document.getElementById('login-btn').addEventListener('click', async () => {
+                const username = document.getElementById('login-username').value;
+                const password = document.getElementById('login-password').value;
+
+                if (!username || !password) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+
+                const result = await loginUser(username, password);
+                if (result.success) {
+                    showUserInfo(result.user);
+                    loadLeaderboard();
+                    loadUserProgress();
+                    // Show success message
+                    const notification = document.createElement('div');
+                    notification.textContent = 'Login successful!';
+                    notification.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; z-index: 1000;';
+                    document.body.appendChild(notification);
+                    setTimeout(() => notification.remove(), 3000);
+                } else {
+                    alert('Login failed: ' + JSON.stringify(result.error));
+                }
+            });
+
+            document.getElementById('register-btn').addEventListener('click', async () => {
+                const username = document.getElementById('register-username').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+
+                if (!username || !email || !password) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+
+                const result = await registerUser(username, email, password);
+                if (result.success) {
+                    showUserInfo(result.user);
+                    loadLeaderboard();
+                    loadUserProgress();
+                    // Show success message
+                    const notification = document.createElement('div');
+                    notification.textContent = 'Registration successful! Welcome to Prakruthi!';
+                    notification.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; z-index: 1000;';
+                    document.body.appendChild(notification);
+                    setTimeout(() => notification.remove(), 3000);
+                } else {
+                    alert('Registration failed: ' + JSON.stringify(result.error));
+                }
+            });
+
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                logoutUser();
+                showAuthButton();
+                loadLeaderboard();
+                // Reset progress bar
+                document.getElementById('progress-fill').style.width = '0%';
+                document.getElementById('progress-text').textContent = '0% Complete';
+                // Show logout message
+                const notification = document.createElement('div');
+                notification.textContent = 'Logged out successfully!';
+                notification.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; z-index: 1000;';
+                document.body.appendChild(notification);
+                setTimeout(() => notification.remove(), 3000);
+            });
+
+            // Avatar selection functionality
+            const avatarButtons = document.querySelectorAll('.avatar-btn');
+            avatarButtons.forEach(button => {
+                button.addEventListener('click', async () => {
+                    // Remove selected class from all buttons
+                    avatarButtons.forEach(btn => btn.classList.remove('selected'));
+
+                    // Add selected class to clicked button
+                    button.classList.add('selected');
+
+                    const avatarType = button.dataset.avatar;
+                    const notification = document.createElement('div');
+                    if (authToken) {
+                        try {
+                            await apiRequest('/users/update_profile/', {
+                                method: 'POST',
+                                body: JSON.stringify({ avatar: avatarType })
+                            });
+                            notification.textContent = `You selected the ${avatarType} avatar.`;
+                        } catch (error) {
+                            notification.textContent = 'Could not save your avatar.';
+                        }
+                    } else {
+                        notification.textContent = 'Sign in to save your avatar.';
+                    }
+                    notification.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; z-index: 1000;';
+                    document.body.appendChild(notification);
+                    setTimeout(() => notification.remove(), 3000);
+                });
+            });
+
+            // Intersection Observer for section animations
+            const sections = document.querySelectorAll('.section');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

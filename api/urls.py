@@ -1,14 +1,12 @@
-from django.urls import path, include
 from rest_framework.routers import DefaultRouter
+
 from . import views
 
 router = DefaultRouter()
-router.register(r'users', views.UserViewSet)
-router.register(r'progress', views.ProgressViewSet)
-router.register(r'tasks', views.TaskViewSet)
-router.register(r'user-tasks', views.UserTaskViewSet)
+router.register("users", views.UserViewSet, basename="user")
+router.register("progress", views.ProgressViewSet, basename="progress")
+router.register("tasks", views.TaskViewSet)
+router.register("user-tasks", views.UserTaskViewSet, basename="usertask")
+router.register("leaderboard", views.LeaderboardViewSet, basename="leaderboard")
 
-urlpatterns = [
-    path('', include(router.urls)),
-    path('leaderboard/', views.leaderboard, name='leaderboard'),
-]
+urlpatterns = router.urls
