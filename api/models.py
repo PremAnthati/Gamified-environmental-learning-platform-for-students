@@ -19,13 +19,10 @@ class UserProfile(models.Model):
         return f"{self.user.username}'s profile"
 
 @receiver(post_save, sender=User)
-def create_user_profile(sender, instance, created, **kwargs):
-    if created:
-        UserProfile.objects.create(user=instance)
+def create_user_profile(sender, instance, created, raw, using, **kwargs):
+    if created and not raw:
+        UserProfile.objects.using(using).create(user=instance)
 
-@receiver(post_save, sender=User)
-def save_user_profile(sender, instance, **kwargs):
-    instance.userprofile.save()
 
 class Progress(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)

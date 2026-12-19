@@ -512,38 +512,16 @@
             </div>
         </section>
 
-        <section class="section">
-            <h2>Monthly Champions</h2>
-            <div class="content-grid">
-                <div class="card">
-                    <h3>🏆 This Month's Top Contributor</h3>
-                    <div id="monthly-champion">
-                        <p><span class="loading"></span> Loading...</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <h3>🌟 Rising Stars</h3>
-                    <div id="rising-stars">
-                        <p>Users who have shown the most improvement this month</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <h3>🎯 Most Active</h3>
-                    <div id="most-active">
-                        <p>Users with the highest task completion rate</p>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer>
         <p>&copy; 2023 Prakruthi – The Vasudha Saviour. All rights reserved.</p>
     </footer>
 
+    <script src="/static/escape-html.js"></script>
     <script>
         // API configuration
-        const API_BASE_URL = 'http://localhost:8001/api';
+        const API_BASE_URL = '/api';
 
         // Store authentication token
         let authToken = localStorage.getItem('authToken');
@@ -590,6 +568,11 @@
 
         // Load leaderboard data
         async function loadLeaderboard() {
+            if (!authToken) {
+                document.getElementById('leaderboard-content').textContent = 'Sign in to view the leaderboard.';
+                document.getElementById('user-rank-display').textContent = 'Sign in to view your ranking.';
+                return;
+            }
             try {
                 const data = await apiRequest('/leaderboard/');
                 const leaderboardContent = document.getElementById('leaderboard-content');
@@ -625,7 +608,7 @@
 
                     leaderItem.innerHTML = `
                         <span class="rank">${trophyEmoji || item.rank}</span>
-                        <span class="name">${item.username} ${getAvatarEmoji(item.avatar)}</span>
+                        <span class="name">${escapeHTML(item.username)} ${getAvatarEmoji(item.avatar)}</span>
                         <span class="score">${item.total_points} pts</span>
                     `;
                     leaderboardContent.appendChild(leaderItem);
@@ -654,13 +637,12 @@
                         <h3>Rank #${userRank.rank}</h3>
                         <p><strong>Points:</strong> ${userRank.total_points}</p>
                         <p><strong>Level:</strong> ${userRank.level || 'Beginner'}</p>
-                        <p><strong>Avatar:</strong> ${getAvatarEmoji(userRank.avatar)} ${userRank.avatar.charAt(0).toUpperCase() + userRank.avatar.slice(1)}</p>
+                        <p><strong>Avatar:</strong> ${getAvatarEmoji(userRank.avatar)} ${escapeHTML(userRank.avatar)}</p>
                         <a href="play.html" class="btn-primary" style="margin-top: 1rem;">Improve Your Rank</a>
                     `;
                 } else {
                     userRankDisplay.innerHTML = `
-                        <p>You haven't earned any points yet.</p>
-                        <p>Start learning and completing tasks to appear on the leaderboard!</p>
+                        <p>You are outside the top ten.</p>
                         <a href="learn.html" class="btn-primary" style="margin-top: 1rem;">Start Learning</a>
                     `;
                 }
@@ -671,44 +653,11 @@
             }
         }
 
-        // Load monthly statistics
-        async function loadMonthlyStats() {
-            try {
-                const leaderboard = await apiRequest('/leaderboard/');
-
-                if (leaderboard.length > 0) {
-                    // Monthly champion (top user)
-                    const champion = leaderboard[0];
-                    document.getElementById('monthly-champion').innerHTML = `
-                        <h4>${champion.username} ${getAvatarEmoji(champion.avatar)}</h4>
-                        <p>${champion.total_points} points</p>
-                        <p>${champion.avatar.charAt(0).toUpperCase() + champion.avatar.slice(1)} Element</p>
-                    `;
-
-                    // Rising stars (users with most recent activity - simplified)
-                    const risingStars = leaderboard.slice(0, 3);
-                    document.getElementById('rising-stars').innerHTML = risingStars
-                        .map(user => `<div style="margin-bottom: 0.5rem;">${getAvatarEmoji(user.avatar)} ${user.username} - ${user.total_points} pts</div>`)
-                        .join('');
-
-                    // Most active (simplified - just showing top 3)
-                    const mostActive = leaderboard.slice(0, 3);
-                    document.getElementById('most-active').innerHTML = mostActive
-                        .map(user => `<div style="margin-bottom: 0.5rem;">${getAvatarEmoji(user.avatar)} ${user.username} - ${user.total_points} pts</div>`)
-                        .join('');
-                }
-
-            } catch (error) {
-                console.error('Failed to load monthly stats:', error);
-            }
-        }
-
         // Initialize page
         document.addEventListener('DOMContentLoaded', function() {
             // Load all data
             loadLeaderboard();
             loadUserRanking();
-            loadMonthlyStats();
 
             // Set up intersection observer for section animations
             const sections = document.querySelectorAll('.section');

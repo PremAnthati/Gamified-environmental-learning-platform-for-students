@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learn - Prakruthi – The Vasudha Saviour</title>
+    <title>Play - Prakruthi – The Vasudha Saviour</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -258,17 +258,50 @@
             box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
         }
 
-        /* Learning Card Specific Styles */
-        .learning-card {
+        /* Avatar Card Specific Styles */
+        .avatar-card {
+            text-align: center;
             position: relative;
             overflow: hidden;
         }
 
-        .learning-card h3 {
+        .avatar-card h3 {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 0.5rem;
             font-size: 1.3rem;
+        }
+
+        .avatar-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .avatar-selection {
+            margin: 1.5rem 0;
+        }
+
+        .avatar-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .avatar-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .avatar-btn.selected {
+            background-color: var(--secondary);
+            box-shadow: 0 4px 8px rgba(255, 152, 0, 0.3);
         }
 
         .progress-container {
@@ -298,9 +331,41 @@
             transition: width 0.8s ease;
         }
 
-        .element-icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
+        /* Achievements Styles */
+        .achievement {
+            padding: 0.8rem;
+            margin-bottom: 0.8rem;
+            border-radius: 8px;
+            background-color: rgba(46, 125, 50, 0.05);
+            transition: var(--transition);
+        }
+
+        .achievement.unlocked {
+            background-color: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid var(--primary);
+        }
+
+        .achievement.locked {
+            background-color: rgba(0, 0, 0, 0.05);
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+
+        /* Level Bar Styles */
+        .level-bar {
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            border-radius: 6px;
+            width: 0%;
+            transition: width 0.8s ease;
         }
 
         /* Modal Styles */
@@ -328,7 +393,7 @@
             background-color: white;
             border-radius: 1rem;
             width: 90%;
-            max-width: 600px;
+            max-width: 500px;
             max-height: 80vh;
             overflow-y: auto;
             transform: translateY(-20px);
@@ -368,57 +433,13 @@
 
         .modal-body {
             padding: 1.5rem;
-        }
-
-        .module-list {
-            list-style: none;
-        }
-
-        .module-item {
-            padding: 1rem;
-            border-bottom: 1px solid #eee;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: var(--transition);
-        }
-
-        .module-item:hover {
-            background-color: rgba(46, 125, 50, 0.05);
-        }
-
-        .module-item:last-child {
-            border-bottom: none;
-        }
-
-        .module-info h4 {
-            margin-bottom: 0.5rem;
-            color: var(--primary-dark);
-        }
-
-        .module-info p {
-            margin: 0;
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-
-        .module-status {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .status-complete {
-            color: var(--primary);
-        }
-
-        .status-incomplete {
-            color: var(--text-light);
-        }
-
-        .module-action {
-            margin-top: 1rem;
             text-align: center;
+        }
+
+        .challenge-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
         }
 
         footer {
@@ -476,6 +497,23 @@
         .fade-in-up {
             animation: fadeInUp 0.6s ease forwards;
         }
+
+        /* Pulse animation for selected avatar */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 152, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 152, 0, 0);
+            }
+        }
+
+        .avatar-btn.selected {
+            animation: pulse 2s infinite;
+        }
     </style>
 </head>
 <body>
@@ -498,18 +536,18 @@
     <main>
         <section class="hero">
             <div class="hero-content">
-                <h2>Environmental Learning</h2>
-                <p>Explore the five elements and sustainable development through interactive learning modules.</p>
+                <h2>Gamification & Avatars</h2>
+                <p>Choose your eco-avatar and embark on an environmental adventure!</p>
             </div>
         </section>
 
         <section class="section">
-            <h2>Panchabhootas - The Five Elements</h2>
+            <h2>Choose Your Avatar</h2>
             <div class="content-grid">
-                <div class="card learning-card" data-element="earth">
-                    <div class="element-icon">🌍</div>
-                    <h3>Earth (Prithvi)</h3>
-                    <p>Learn about soil conservation, deforestation, and sustainable agriculture.</p>
+                <div class="card avatar-card" data-avatar="earth">
+                    <div class="avatar-icon">🌍</div>
+                    <h3>Earth Avatar</h3>
+                    <p>Master of soil and land conservation</p>
                     <div class="progress-container">
                         <div class="progress-label">
                             <span>Progress</span>
@@ -519,12 +557,14 @@
                             <div class="progress-fill" id="earth-progress"></div>
                         </div>
                     </div>
-                    <button class="btn-primary learn-btn" data-element="earth">Start Learning</button>
+                    <div class="avatar-selection">
+                        <button class="avatar-btn selected" data-avatar="earth">Select Earth</button>
+                    </div>
                 </div>
-                <div class="card learning-card" data-element="water">
-                    <div class="element-icon">💧</div>
-                    <h3>Water (Jal)</h3>
-                    <p>Understand water conservation, pollution, and sustainable water management.</p>
+                <div class="card avatar-card" data-avatar="water">
+                    <div class="avatar-icon">💧</div>
+                    <h3>Water Avatar</h3>
+                    <p>Guardian of rivers, lakes, and oceans</p>
                     <div class="progress-container">
                         <div class="progress-label">
                             <span>Progress</span>
@@ -534,12 +574,14 @@
                             <div class="progress-fill" id="water-progress"></div>
                         </div>
                     </div>
-                    <button class="btn-primary learn-btn" data-element="water">Start Learning</button>
+                    <div class="avatar-selection">
+                        <button class="avatar-btn" data-avatar="water">Select Water</button>
+                    </div>
                 </div>
-                <div class="card learning-card" data-element="fire">
-                    <div class="element-icon">🔥</div>
-                    <h3>Fire (Agni)</h3>
-                    <p>Explore renewable energy, climate change, and sustainable technologies.</p>
+                <div class="card avatar-card" data-avatar="fire">
+                    <div class="avatar-icon">🔥</div>
+                    <h3>Fire Avatar</h3>
+                    <p>Champion of clean energy and climate action</p>
                     <div class="progress-container">
                         <div class="progress-label">
                             <span>Progress</span>
@@ -549,12 +591,14 @@
                             <div class="progress-fill" id="fire-progress"></div>
                         </div>
                     </div>
-                    <button class="btn-primary learn-btn" data-element="fire">Start Learning</button>
+                    <div class="avatar-selection">
+                        <button class="avatar-btn" data-avatar="fire">Select Fire</button>
+                    </div>
                 </div>
-                <div class="card learning-card" data-element="air">
-                    <div class="element-icon">💨</div>
-                    <h3>Air (Vayu)</h3>
-                    <p>Study air pollution, greenhouse gases, and clean air initiatives.</p>
+                <div class="card avatar-card" data-avatar="air">
+                    <div class="avatar-icon">💨</div>
+                    <h3>Air Avatar</h3>
+                    <p>Protector of the skies and atmosphere</p>
                     <div class="progress-container">
                         <div class="progress-label">
                             <span>Progress</span>
@@ -564,12 +608,14 @@
                             <div class="progress-fill" id="air-progress"></div>
                         </div>
                     </div>
-                    <button class="btn-primary learn-btn" data-element="air">Start Learning</button>
+                    <div class="avatar-selection">
+                        <button class="avatar-btn" data-avatar="air">Select Air</button>
+                    </div>
                 </div>
-                <div class="card learning-card" data-element="ether">
-                    <div class="element-icon">✨</div>
-                    <h3>Ether (Akash)</h3>
-                    <p>Learn about space sustainability and cosmic environmental awareness.</p>
+                <div class="card avatar-card" data-avatar="ether">
+                    <div class="avatar-icon">✨</div>
+                    <h3>Ether Avatar</h3>
+                    <p>Cosmic steward of space and sustainability</p>
                     <div class="progress-container">
                         <div class="progress-label">
                             <span>Progress</span>
@@ -579,65 +625,68 @@
                             <div class="progress-fill" id="ether-progress"></div>
                         </div>
                     </div>
-                    <button class="btn-primary learn-btn" data-element="ether">Start Learning</button>
+                    <div class="avatar-selection">
+                        <button class="avatar-btn" data-avatar="ether">Select Ether</button>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section class="section">
-            <h2>Sustainable Development Goals</h2>
+            <h2>Progress Tracking</h2>
             <div class="content-grid">
                 <div class="card">
-                    <h3>Goal 3: Good Health</h3>
-                    <p>Environmental factors affecting human health and well-being.</p>
-                    <button class="btn-primary">Learn More</button>
+                    <h3>Your Journey</h3>
+                    <p>Track your environmental impact and achievements</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Overall Progress</span>
+                            <span id="overall-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="overall-progress"></div>
+                        </div>
+                    </div>
+                    <p id="progress-text" style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">Complete learning modules and tasks to increase your progress!</p>
                 </div>
                 <div class="card">
-                    <h3>Goal 6: Clean Water</h3>
-                    <p>Ensuring availability and sustainable management of water resources.</p>
-                    <button class="btn-primary">Learn More</button>
+                    <h3>Achievements</h3>
+                    <p>Earn badges and unlock new features</p>
+                    <div id="achievements" style="margin-top: 1.5rem;">
+                        <div class="achievement locked" id="first-steps">🌱 First Steps - Complete your first learning module</div>
+                        <div class="achievement locked" id="eco-warrior">🌍 Eco Warrior - Reach 50% overall progress</div>
+                        <div class="achievement locked" id="planet-saver">⭐ Planet Saver - Complete all learning modules</div>
+                        <div class="achievement locked" id="avatar-master">🎭 Avatar Master - Try all five avatars</div>
+                    </div>
                 </div>
                 <div class="card">
-                    <h3>Goal 7: Clean Energy</h3>
-                    <p>Access to affordable, reliable, sustainable energy for all.</p>
-                    <button class="btn-primary">Learn More</button>
+                    <h3>Points & Level</h3>
+                    <p id="points-display" style="margin-bottom: 1rem;">Total Points: 0 | Level: 1</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Level Progress</span>
+                            <span id="level-percent">0%</span>
+                        </div>
+                        <div class="level-bar">
+                            <div class="level-fill" id="level-progress"></div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">Earn points by completing challenges and learning modules</p>
                 </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Quick Actions</h2>
+            <div class="content-grid">
                 <div class="card">
-                    <h3>Goal 13: Climate Action</h3>
-                    <p>Taking urgent action to combat climate change and its impacts.</p>
-                    <button class="btn-primary">Learn More</button>
-                </div>
-                <div class="card">
-                    <h3>Goal 14: Life Below Water</h3>
-                    <p>Conserve and sustainably use oceans, seas and marine resources.</p>
-                    <button class="btn-primary">Learn More</button>
-                </div>
-                <div class="card">
-                    <h3>Goal 15: Life on Land</h3>
-                    <p>Protect, restore and promote sustainable use of terrestrial ecosystems.</p>
-                    <button class="btn-primary">Learn More</button>
+                    <h3>Environmental tasks</h3>
+                    <p>Browse activities and record your submission.</p>
+                    <a class="btn-primary" href="tasks.html">Browse tasks</a>
                 </div>
             </div>
         </section>
     </main>
-
-    <!-- Learning Module Modal -->
-    <div class="modal" id="learning-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modal-title">Learning Modules</h3>
-                <button class="close-modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <ul class="module-list" id="module-list">
-                    <!-- Modules will be populated dynamically -->
-                </ul>
-                <div class="module-action">
-                    <button class="btn-primary" id="start-module">Start Selected Module</button>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <footer>
         <p>&copy; 2023 Prakruthi – The Vasudha Saviour. All rights reserved.</p>
@@ -645,45 +694,11 @@
 
     <script>
         // API configuration
-        const API_BASE_URL = 'http://localhost:8001/api';
+        const API_BASE_URL = '/api';
 
         // Store authentication token
         let authToken = localStorage.getItem('authToken');
         let currentUser = JSON.parse(localStorage.getItem('user') || 'null');
-
-        // Learning modules data
-        const learningModules = {
-            earth: [
-                { id: 1, title: "Soil Conservation", description: "Learn techniques to preserve and improve soil quality", duration: "15 min", completed: false },
-                { id: 2, title: "Deforestation Impact", description: "Understand the effects of deforestation on ecosystems", duration: "20 min", completed: false },
-                { id: 3, title: "Sustainable Agriculture", description: "Explore eco-friendly farming practices", duration: "25 min", completed: false },
-                { id: 4, title: "Land Restoration", description: "Methods to restore degraded land", duration: "18 min", completed: false }
-            ],
-            water: [
-                { id: 1, title: "Water Conservation", description: "Techniques to save and preserve water", duration: "15 min", completed: false },
-                { id: 2, title: "Water Pollution", description: "Sources and effects of water contamination", duration: "20 min", completed: false },
-                { id: 3, title: "Sustainable Water Management", description: "Managing water resources responsibly", duration: "22 min", completed: false },
-                { id: 4, title: "Ocean Conservation", description: "Protecting marine ecosystems", duration: "18 min", completed: false }
-            ],
-            fire: [
-                { id: 1, title: "Renewable Energy", description: "Solar, wind, and other sustainable energy sources", duration: "20 min", completed: false },
-                { id: 2, title: "Climate Change", description: "Causes and effects of global warming", duration: "25 min", completed: false },
-                { id: 3, title: "Sustainable Technologies", description: "Innovations for a greener future", duration: "22 min", completed: false },
-                { id: 4, title: "Energy Efficiency", description: "Reducing energy consumption", duration: "15 min", completed: false }
-            ],
-            air: [
-                { id: 1, title: "Air Pollution", description: "Sources and impacts of air contamination", duration: "18 min", completed: false },
-                { id: 2, title: "Greenhouse Gases", description: "Understanding the greenhouse effect", duration: "20 min", completed: false },
-                { id: 3, title: "Clean Air Initiatives", description: "Programs and policies for better air quality", duration: "22 min", completed: false },
-                { id: 4, title: "Indoor Air Quality", description: "Maintaining healthy air in homes and buildings", duration: "15 min", completed: false }
-            ],
-            ether: [
-                { id: 1, title: "Space Sustainability", description: "Preserving the space environment", duration: "20 min", completed: false },
-                { id: 2, title: "Cosmic Environmental Awareness", description: "Understanding our place in the cosmos", duration: "22 min", completed: false },
-                { id: 3, title: "Astro-ecology", description: "Ecological principles applied to space", duration: "25 min", completed: false },
-                { id: 4, title: "Space Debris Management", description: "Addressing the issue of space junk", duration: "18 min", completed: false }
-            ]
-        };
 
         // API helper functions
         async function apiRequest(endpoint, options = {}) {
@@ -722,43 +737,92 @@
                 document.querySelectorAll('[id$="-percent"]').forEach(el => {
                     el.textContent = '0%';
                 });
+                document.getElementById('overall-progress').style.width = '0%';
+                document.getElementById('overall-percent').textContent = '0%';
                 return;
             }
 
             try {
                 const data = await apiRequest('/progress/');
+                let totalProgress = 0;
+                let progressCount = 0;
+
                 data.forEach(progress => {
                     const progressElement = document.getElementById(`${progress.avatar_type}-progress`);
                     const percentElement = document.getElementById(`${progress.avatar_type}-percent`);
                     if (progressElement && percentElement) {
                         progressElement.style.width = `${progress.progress_percentage}%`;
                         percentElement.textContent = `${progress.progress_percentage}%`;
+                        totalProgress += progress.progress_percentage;
+                        progressCount++;
                     }
                 });
+
+                // Update overall progress
+                if (progressCount > 0) {
+                    const overallProgress = Math.round(totalProgress / progressCount);
+                    document.getElementById('overall-progress').style.width = `${overallProgress}%`;
+                    document.getElementById('overall-percent').textContent = `${overallProgress}%`;
+                    document.getElementById('progress-text').textContent = `Overall Progress: ${overallProgress}%`;
+                }
+
+                // Update achievements
+                updateAchievements(totalProgress, progressCount);
+
             } catch (error) {
                 console.error('Failed to load progress:', error);
             }
         }
 
-        // Update progress when learning
-        async function updateProgress(avatarType, progressValue) {
-            if (!authToken) {
-                // Show login prompt for non-logged in users
-                showNotification('Please log in to save your progress', 'info');
+        // Update achievements based on progress
+        function updateAchievements(totalProgress, progressCount) {
+            const firstSteps = document.getElementById('first-steps');
+            const ecoWarrior = document.getElementById('eco-warrior');
+            const planetSaver = document.getElementById('planet-saver');
+            const avatarMaster = document.getElementById('avatar-master');
+
+            if (progressCount > 0) {
+                firstSteps.classList.remove('locked');
+                firstSteps.classList.add('unlocked');
+            }
+
+            if (totalProgress >= 250) { // 50% average across 5 avatars
+                ecoWarrior.classList.remove('locked');
+                ecoWarrior.classList.add('unlocked');
+            }
+
+            if (totalProgress >= 500) { // 100% average across 5 avatars
+                planetSaver.classList.remove('locked');
+                planetSaver.classList.add('unlocked');
+            }
+
+            // Check if user has tried all avatars (simplified logic)
+            if (progressCount >= 5) {
+                avatarMaster.classList.remove('locked');
+                avatarMaster.classList.add('unlocked');
+            }
+        }
+
+        // Load user points and level
+        async function loadUserStats() {
+            if (!currentUser) {
                 return;
             }
 
             try {
-                await apiRequest('/progress/update_progress/', {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        avatar_type: avatarType,
-                        progress_percentage: progressValue
-                    })
-                });
-                loadUserProgress();
+                // Get updated user data from API
+                const { profile } = await apiRequest('/users/me/');
+
+                if (profile) {
+                    document.getElementById('points-display').textContent = `Total Points: ${profile.total_points || 0} | Level: ${profile.level || 1}`;
+
+                    // Update level progress (assuming 100 points per level)
+                    const levelProgress = profile.total_points ? (profile.total_points % 100) : 0;
+                    document.getElementById('level-progress').style.width = `${levelProgress}%`;
+                    document.getElementById('level-percent').textContent = `${levelProgress}%`;
+                }
             } catch (error) {
-                console.error('Failed to update progress:', error);
+                console.error('Failed to load user stats:', error);
             }
         }
 
@@ -793,41 +857,10 @@
             }, 3000);
         }
 
-        // Open learning modal
-        function openLearningModal(element) {
-            const modal = document.getElementById('learning-modal');
-            const modalTitle = document.getElementById('modal-title');
-            const moduleList = document.getElementById('module-list');
-            
-            // Set modal title
-            modalTitle.textContent = `${element.charAt(0).toUpperCase() + element.slice(1)} Learning Modules`;
-            
-            // Populate module list
-            moduleList.innerHTML = '';
-            learningModules[element].forEach(module => {
-                const moduleItem = document.createElement('li');
-                moduleItem.className = 'module-item';
-                moduleItem.innerHTML = `
-                    <div class="module-info">
-                        <h4>${module.title}</h4>
-                        <p>${module.description} • ${module.duration}</p>
-                    </div>
-                    <div class="module-status">
-                        <span class="${module.completed ? 'status-complete' : 'status-incomplete'}">
-                            ${module.completed ? '✓ Completed' : '○ Incomplete'}
-                        </span>
-                    </div>
-                `;
-                moduleList.appendChild(moduleItem);
-            });
-            
-            // Show modal
-            modal.classList.add('active');
-        }
-
         // Initialize page
         document.addEventListener('DOMContentLoaded', function() {
             loadUserProgress();
+            loadUserStats();
 
             // Set up intersection observer for section animations
             const sections = document.querySelectorAll('.section');
@@ -848,48 +881,34 @@
                 observer.observe(section);
             });
 
-            // Add click handlers for learning buttons
-            const learnButtons = document.querySelectorAll('.learn-btn');
-            learnButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const element = button.dataset.element;
-                    openLearningModal(element);
+            // Avatar selection functionality
+            const avatarButtons = document.querySelectorAll('.avatar-btn');
+            avatarButtons.forEach(button => {
+                button.addEventListener('click', async () => {
+                    // Remove selected class from all buttons
+                    avatarButtons.forEach(btn => btn.classList.remove('selected'));
+
+                    // Add selected class to clicked button
+                    button.classList.add('selected');
+
+                    // Update progress bar based on avatar selection
+                    const avatarType = button.dataset.avatar;
+                    if (!authToken) {
+                        showNotification('Sign in to save your avatar.', 'info');
+                        return;
+                    }
+                    try {
+                        await apiRequest('/users/update_profile/', {
+                            method: 'POST',
+                            body: JSON.stringify({ avatar: avatarType })
+                        });
+                        showNotification(`You selected the ${avatarType} avatar.`);
+                    } catch (error) {
+                        showNotification('Could not save your avatar.', 'error');
+                    }
                 });
             });
 
-            // Close modal when close button is clicked
-            document.querySelector('.close-modal').addEventListener('click', () => {
-                document.getElementById('learning-modal').classList.remove('active');
-            });
-
-            // Close modal when clicking outside
-            document.getElementById('learning-modal').addEventListener('click', (e) => {
-                if (e.target.id === 'learning-modal') {
-                    document.getElementById('learning-modal').classList.remove('active');
-                }
-            });
-
-            // Start module button
-            document.getElementById('start-module').addEventListener('click', async () => {
-                const modal = document.getElementById('learning-modal');
-                const element = document.getElementById('modal-title').textContent.split(' ')[0].toLowerCase();
-                const currentProgress = parseInt(document.getElementById(`${element}-percent`).textContent) || 0;
-
-                if (currentProgress < 100) {
-                    const newProgress = Math.min(currentProgress + 25, 100);
-                    document.getElementById(`${element}-progress`).style.width = `${newProgress}%`;
-                    document.getElementById(`${element}-percent`).textContent = `${newProgress}%`;
-
-                    // Update server-side progress
-                    await updateProgress(element, newProgress);
-
-                    showNotification(`Great! Your ${element} learning progress increased to ${newProgress}%. Keep learning!`);
-                } else {
-                    showNotification(`Congratulations! You've completed all ${element} learning modules!`);
-                }
-
-                modal.classList.remove('active');
-            });
         });
     </script>
 </body>

@@ -452,7 +452,7 @@
             height: 100%;
             background: linear-gradient(90deg, var(--primary), var(--secondary));
             border-radius: 5px;
-            width: 10%;
+            width: 0%;
             transition: width 0.5s ease;
         }
 
@@ -684,7 +684,7 @@
                         <div class="progress-bar">
                             <div class="progress-fill" id="progress-fill"></div>
                         </div>
-                        <p style="text-align: center; margin-top: 0.5rem; font-size: 0.9rem;" id="progress-text">10% Complete</p>
+                        <p style="text-align: center; margin-top: 0.5rem; font-size: 0.9rem;" id="progress-text">0% Complete</p>
                     </div>
                 </div>
                 <div class="card">
@@ -697,53 +697,14 @@
 
         <section id="tasks" class="section">
             <h2>Real-Life Tasks</h2>
-            <div class="content-grid">
-                <div class="card">
-                    <h3>Plantation</h3>
-                    <p>Participate in tree planting drives and learn about afforestation.</p>
-                    <a href="tasks.html#plantation" class="btn-primary">Get Involved</a>
-                </div>
-                <div class="card">
-                    <h3>Waste Management</h3>
-                    <p>Understand recycling, composting, and waste reduction techniques.</p>
-                    <a href="tasks.html#waste" class="btn-primary">Learn More</a>
-                </div>
-                <div class="card">
-                    <h3>Eco-Craft Activities</h3>
-                    <p>Create beautiful crafts using recycled materials.</p>
-                    <a href="tasks.html#crafts" class="btn-primary">Start Crafting</a>
-                </div>
+            <div id="tasks-container" class="content-grid">
+                <!-- Tasks will be loaded dynamically -->
             </div>
         </section>
 
         <section id="leaderboard" class="section leaderboard">
             <h2>Leaderboard</h2>
             <div class="leaderboard-content">
-                <div class="leader-item">
-                    <span class="rank">1</span>
-                    <span class="name">EcoWarrior123</span>
-                    <span class="score">2500 pts</span>
-                </div>
-                <div class="leader-item">
-                    <span class="rank">2</span>
-                    <span class="name">GreenKid</span>
-                    <span class="score">2350 pts</span>
-                </div>
-                <div class="leader-item">
-                    <span class="rank">3</span>
-                    <span class="name">PlanetSaver</span>
-                    <span class="score">2200 pts</span>
-                </div>
-                <div class="leader-item">
-                    <span class="rank">4</span>
-                    <span class="name">NatureLover</span>
-                    <span class="score">2100 pts</span>
-                </div>
-                <div class="leader-item">
-                    <span class="rank">5</span>
-                    <span class="name">EcoExplorer</span>
-                    <span class="score">1950 pts</span>
-                </div>
             </div>
         </section>
     </main>
@@ -752,9 +713,10 @@
         <p>&copy; 2023 Prakruthi – The Vasudha Saviour. All rights reserved.</p>
     </footer>
 
+    <script src="/static/escape-html.js"></script>
     <script>
         // API configuration
-        const API_BASE_URL = 'http://localhost:8001/api';
+        const API_BASE_URL = '/api';
 
         // Store authentication token
         let authToken = localStorage.getItem('authToken');
@@ -842,23 +804,59 @@
 
         // Load leaderboard data
         async function loadLeaderboard() {
+            const leaderboardContent = document.querySelector('.leaderboard-content');
+            if (!authToken) {
+                leaderboardContent.textContent = 'Sign in to view the leaderboard.';
+                return;
+            }
             try {
                 const data = await apiRequest('/leaderboard/');
-                const leaderboardContent = document.querySelector('.leaderboard-content');
                 leaderboardContent.innerHTML = '';
 
+                if (data.length === 0) {
+                    leaderboardContent.textContent = 'No rankings are available yet.';
+                }
                 data.forEach(item => {
                     const leaderItem = document.createElement('div');
                     leaderItem.className = 'leader-item';
                     leaderItem.innerHTML = `
                         <span class="rank">${item.rank}</span>
-                        <span class="name">${item.username}</span>
+                        <span class="name">${escapeHTML(item.username)}</span>
                         <span class="score">${item.total_points} pts</span>
                     `;
                     leaderboardContent.appendChild(leaderItem);
                 });
             } catch (error) {
-                console.error('Failed to load leaderboard:', error);
+                leaderboardContent.textContent = 'Could not load rankings.';
+            }
+        }
+
+        // Load tasks data
+        async function loadTasks() {
+            try {
+                const data = await apiRequest('/tasks/');
+                const tasksContainer = document.getElementById('tasks-container');
+                tasksContainer.innerHTML = '';
+
+                // Show only first 3 tasks on homepage
+                const tasksToShow = data.slice(0, 3);
+
+                tasksToShow.forEach(task => {
+                    const taskCard = document.createElement('div');
+                    taskCard.className = 'card';
+                    taskCard.innerHTML = `
+                        <h3>${escapeHTML(task.title)}</h3>
+                        <p>${escapeHTML(task.description)}</p>
+                        <a href="tasks.html" class="btn-primary">Get Involved</a>
+                    `;
+                    tasksContainer.appendChild(taskCard);
+                });
+
+                if (tasksToShow.length === 0) {
+                    tasksContainer.textContent = 'No tasks are available yet.';
+                }
+            } catch (error) {
+                document.getElementById('tasks-container').textContent = 'Could not load tasks.';
             }
         }
 
@@ -879,24 +877,11 @@
                 progressText.textContent = `${averageProgress}% Complete`;
             } catch (error) {
                 console.error('Failed to load progress:', error);
-            }
-        }
-
-        // Update progress when avatar is selected
-        async function updateProgress(avatarType, progressValue) {
-            if (!authToken) return;
-
-            try {
-                await apiRequest('/progress/update_progress/', {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        avatar_type: avatarType,
-                        progress_percentage: progressValue
-                    })
-                });
-                loadUserProgress();
-            } catch (error) {
-                console.error('Failed to update progress:', error);
+                if (error.message.includes('401')) {
+                    // Token invalid, logout
+                    logoutUser();
+                    showAuthButton();
+                }
             }
         }
 
@@ -934,17 +919,31 @@
             document.getElementById('guest-actions').style.display = 'flex';
         }
 
+        function setSelectedAvatar(avatar) {
+            const avatarButtons = document.querySelectorAll('.avatar-btn');
+            avatarButtons.forEach(button => {
+                if (button.dataset.avatar === avatar) {
+                    button.classList.add('selected');
+                } else {
+                    button.classList.remove('selected');
+                }
+            });
+        }
+
         // Initialize app
         document.addEventListener('DOMContentLoaded', function() {
             // Check if user is already logged in
             const storedUser = localStorage.getItem('user');
             if (storedUser && authToken) {
-                showUserInfo(JSON.parse(storedUser));
+                const user = JSON.parse(storedUser);
+                showUserInfo(user);
+                setSelectedAvatar(user.profile.avatar);
             } else {
                 showAuthButton();
             }
 
             loadLeaderboard();
+            loadTasks();
             loadUserProgress();
 
             // Authentication event listeners
@@ -964,6 +963,7 @@
                 const result = await loginUser(username, password);
                 if (result.success) {
                     showUserInfo(result.user);
+                    loadLeaderboard();
                     loadUserProgress();
                     // Show success message
                     const notification = document.createElement('div');
@@ -989,6 +989,7 @@
                 const result = await registerUser(username, email, password);
                 if (result.success) {
                     showUserInfo(result.user);
+                    loadLeaderboard();
                     loadUserProgress();
                     // Show success message
                     const notification = document.createElement('div');
@@ -1004,9 +1005,10 @@
             document.getElementById('logout-btn').addEventListener('click', () => {
                 logoutUser();
                 showAuthButton();
+                loadLeaderboard();
                 // Reset progress bar
-                document.getElementById('progress-fill').style.width = '10%';
-                document.getElementById('progress-text').textContent = '10% Complete';
+                document.getElementById('progress-fill').style.width = '0%';
+                document.getElementById('progress-text').textContent = '0% Complete';
                 // Show logout message
                 const notification = document.createElement('div');
                 notification.textContent = 'Logged out successfully!';
@@ -1025,40 +1027,21 @@
                     // Add selected class to clicked button
                     button.classList.add('selected');
 
-                    // Update progress bar based on avatar selection
                     const avatarType = button.dataset.avatar;
-                    let progress = 0;
-
-                    switch(avatarType) {
-                        case 'earth':
-                            progress = 20;
-                            break;
-                        case 'water':
-                            progress = 40;
-                            break;
-                        case 'fire':
-                            progress = 60;
-                            break;
-                        case 'air':
-                            progress = 80;
-                            break;
-                        case 'ether':
-                            progress = 100;
-                            break;
-                    }
-
-                    // Update local progress bar
-                    const progressFill = document.getElementById('progress-fill');
-                    const progressText = document.getElementById('progress-text');
-                    progressFill.style.width = `${progress}%`;
-                    progressText.textContent = `${progress}% Complete`;
-
-                    // Update server-side progress
-                    await updateProgress(avatarType, progress);
-
-                    // Show a simple alert (in a real app, this would update user profile)
                     const notification = document.createElement('div');
-                    notification.textContent = `You selected the ${avatarType} avatar! Your progress is now ${progress}%.`;
+                    if (authToken) {
+                        try {
+                            await apiRequest('/users/update_profile/', {
+                                method: 'POST',
+                                body: JSON.stringify({ avatar: avatarType })
+                            });
+                            notification.textContent = `You selected the ${avatarType} avatar.`;
+                        } catch (error) {
+                            notification.textContent = 'Could not save your avatar.';
+                        }
+                    } else {
+                        notification.textContent = 'Sign in to save your avatar.';
+                    }
                     notification.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; z-index: 1000;';
                     document.body.appendChild(notification);
                     setTimeout(() => notification.remove(), 3000);

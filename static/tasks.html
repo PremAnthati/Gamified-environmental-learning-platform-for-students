@@ -573,7 +573,7 @@
         </section>
 
         <section class="section">
-            <h2>Your Completed Tasks</h2>
+            <h2>Your Task Submissions</h2>
             <div id="completed-tasks" class="content-grid">
                 <!-- Completed tasks will be loaded dynamically -->
             </div>
@@ -608,9 +608,10 @@
         <p>&copy; 2023 Prakruthi – The Vasudha Saviour. All rights reserved.</p>
     </footer>
 
+    <script src="/static/escape-html.js"></script>
     <script>
         // API configuration
-        const API_BASE_URL = 'http://localhost:8001/api';
+        const API_BASE_URL = '/api';
 
         // Store authentication token
         let authToken = localStorage.getItem('authToken');
@@ -721,13 +722,13 @@
                     const taskCard = document.createElement('div');
                     taskCard.className = 'card task-card';
                     taskCard.innerHTML = `
-                        <h3>${task.title}</h3>
-                        <p>${task.description}</p>
+                        <h3>${escapeHTML(task.title)}</h3>
+                        <p>${escapeHTML(task.description)}</p>
                         <div class="task-meta">
                             <span class="task-points">${task.points} pts</span>
-                            <span>${task.category.replace('_', ' ')}</span>
+                            <span>${escapeHTML(task.category.replace('_', ' '))}</span>
                         </div>
-                        ${task.avatar_requirement ? `<p><strong>Recommended Avatar:</strong> ${task.avatar_requirement.charAt(0).toUpperCase() + task.avatar_requirement.slice(1)}</p>` : ''}
+                        ${task.avatar_requirement ? `<p><strong>Recommended Avatar:</strong> ${escapeHTML(task.avatar_requirement.charAt(0).toUpperCase() + task.avatar_requirement.slice(1))}</p>` : ''}
                         <button class="btn-primary complete-btn" data-task-id="${task.id}">Complete Task</button>
                     `;
                     container.appendChild(taskCard);
@@ -750,7 +751,7 @@
         // Load completed tasks
         async function loadCompletedTasks() {
             if (!authToken) {
-                document.getElementById('completed-tasks').innerHTML = '<p style="text-align: center; grid-column: 1 / -1; color: var(--text-light);">Please log in to view your completed tasks.</p>';
+                document.getElementById('completed-tasks').innerHTML = '<p style="text-align: center; grid-column: 1 / -1; color: var(--text-light);">Please log in to view your submissions.</p>';
                 return;
             }
 
@@ -759,24 +760,22 @@
                 const container = document.getElementById('completed-tasks');
                 container.innerHTML = '';
 
-                const completedTasks = userTasks.filter(ut => ut.completed);
+                const submissions = userTasks;
 
-                if (completedTasks.length === 0) {
-                    container.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; color: var(--text-light);">You haven\'t completed any tasks yet. Start with the tasks above!</p>';
+                if (submissions.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; color: var(--text-light);">You haven\'t submitted any tasks yet.</p>';
                     return;
                 }
 
-                completedTasks.forEach(userTask => {
+                submissions.forEach(userTask => {
                     const taskCard = document.createElement('div');
                     taskCard.className = 'card completed-task-card';
                     taskCard.innerHTML = `
-                        <h3>${userTask.task_title}</h3>
-                        <p>${userTask.task_description}</p>
+                        <h3>${escapeHTML(userTask.task_title)}</h3>
+                        <p>${escapeHTML(userTask.task_description)}</p>
                         <div class="completed-task-meta">
-                            <span><strong>Points Earned:</strong> ${userTask.task_points}</span>
-                            <span><strong>Completed:</strong> ${new Date(userTask.completed_at).toLocaleDateString()}</span>
+                            <span><strong>Status:</strong> ${userTask.completed ? 'Legacy completion' : 'Pending review'}</span>
                         </div>
-                        ${userTask.proof_url ? `<p style="margin-top: 1rem;"><strong>Proof:</strong> <a href="${userTask.proof_url}" target="_blank">View Proof</a></p>` : ''}
                     `;
                     container.appendChild(taskCard);
                 });
@@ -802,11 +801,11 @@
             
             let metaHtml = `<div class="task-meta">
                 <span class="task-points">${task.points} pts</span>
-                <span>${task.category.replace('_', ' ')}</span>
+                <span>${escapeHTML(task.category.replace('_', ' '))}</span>
             </div>`;
             
             if (task.avatar_requirement) {
-                metaHtml += `<p><strong>Recommended Avatar:</strong> ${task.avatar_requirement.charAt(0).toUpperCase() + task.avatar_requirement.slice(1)}</p>`;
+                metaHtml += `<p><strong>Recommended Avatar:</strong> ${escapeHTML(task.avatar_requirement.charAt(0).toUpperCase() + task.avatar_requirement.slice(1))}</p>`;
             }
             
             document.getElementById('modal-meta').innerHTML = metaHtml;
@@ -829,7 +828,7 @@
                     })
                 });
 
-                showNotification(`Task completed! You earned ${result.task_points || 30} points!`, 'success');
+                showNotification(result.completed ? 'Previously recorded.' : 'Submission recorded as pending.', 'success');
                 document.getElementById('task-modal').classList.remove('active');
                 document.getElementById('proof-url').value = '';
 
