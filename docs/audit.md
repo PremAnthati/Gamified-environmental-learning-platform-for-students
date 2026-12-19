@@ -34,3 +34,16 @@ Revoke the SSH key anywhere it was authorized and replace it where needed. Repla
 - A rehearsal copied the workspace SQLite snapshot into a disposable PostgreSQL database. All 19 exported records matched field-for-field and sessions and API tokens were excluded. A PostgreSQL dump and restore reproduced the exported data.
 - Compose configuration validated and the preview JavaScript parsed with Node. A Docker daemon was unavailable for a container startup test.
 - The production deployment check reported two HSTS warnings. Subdomain enforcement and preload remain disabled pending decisions about the production domain.
+
+## Delivery
+
+The domain applications now cover account verification and recovery, classroom administration, seeded learning and assessments, recurring challenge periods, scoped evidence review, the reward ledger and notifications, and student, classroom and platform analytics. The React client uses the versioned, same-origin session API. The legacy implementation remains a development preview at `/legacy/`.
+
+The later commits group the accounts, learning and verification backend, the React interface, verification and benchmarks, and the release setup. The production configuration, test images and CI require no paid resources to inspect or run locally. [Deployment and known limitations](deployment.md)
+
+## Final verification
+
+- PostgreSQL ran 16 passing tests with 88.61% statement coverage. The suite verifies both concurrent reward serialization and rejection without reward.
+- Three React Testing Library tests and three Chromium tests passed. Chromium exercised the real Compose database and produced the screenshots in the README.
+- The pinned Python runtime and npm dependency audits reported no known advisories after upgrades. The OpenAPI schema validated without warnings. The production settings check passed with explicit HTTPS and HSTS configuration inside the built image.
+- The full schema imported all 19 original fixture records field-for-field into a new PostgreSQL database. Docker Compose built the frontend and backend and passed both service health checks.

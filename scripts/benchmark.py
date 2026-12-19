@@ -16,6 +16,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:8000")
     parser.add_argument("--samples", type=int, default=100)
+    parser.add_argument(
+        "--classroom", type=int, help="Include an authorized classroom ranking"
+    )
     parser.add_argument("--warmup", type=int, default=10)
     args = parser.parse_args()
     if args.samples < 1 or args.warmup < 0:
@@ -41,7 +44,10 @@ def main():
         response.read()
     print("| Endpoint | n | p50 ms | p95 ms |")
     print("| --- | ---: | ---: | ---: |")
-    for endpoint in ENDPOINTS:
+    endpoints = ENDPOINTS + (
+        (f"leaderboard/?classroom={args.classroom}",) if args.classroom else ()
+    )
+    for endpoint in endpoints:
         timings = []
         for index in range(args.warmup + args.samples):
             start = perf_counter()

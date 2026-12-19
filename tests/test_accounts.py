@@ -139,3 +139,20 @@ def test_role_and_classroom_boundaries(school):
         client_for(school["admin"]).get("/api/v1/analytics/platform/").status_code
         == 200
     )
+
+
+def test_removing_membership_revokes_access(school):
+    room = school["room"]
+    teacher = school["educator"]
+    student = school["client"]
+    endpoint = f"/api/v1/classrooms/{room.pk}"
+    members = teacher.get(f"{endpoint}/members/").json()["results"]
+    assert members[0]["username"] == "learner"
+    assert teacher.delete(f"{endpoint}/members/{members[0]['id']}/").status_code == 204
+    assert student.get(f"{endpoint}/").status_code == 404
+
+
+def test_versioned_api_returns_standard_errors_for_malformed_identifiers(school):
+    response = school["client"].get("/api/v1/classrooms/invalid/")
+    assert response.status_code == 404
+    assert response.json()["error"]["status"] == 404

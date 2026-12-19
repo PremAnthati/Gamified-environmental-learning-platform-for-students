@@ -1,4 +1,5 @@
-from django.urls import include, path
+from django.http import JsonResponse
+from django.urls import include, path, re_path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework.routers import DefaultRouter
 from rest_framework.views import exception_handler
@@ -26,17 +27,26 @@ def api_exception_handler(exc, context):
     return response
 
 
-router = DefaultRouter()
-router.register("classrooms", ClassroomViewSet, basename="classroom")
+def api_not_found(request):
+    return JsonResponse(
+        {"error": {"status": 404, "details": {"detail": "Not found."}}}, status=404
+    )
 
-router.register("modules", ModuleViewSet, basename="module")
-router.register("lessons", LessonViewSet, basename="lesson")
-router.register("quizzes", QuizViewSet, basename="quiz")
-router.register("attempts", AttemptViewSet, basename="attempt")
-router.register("challenges", ChallengeViewSet, basename="challenge")
-router.register("submissions", SubmissionViewSet, basename="submission")
-router.register("notifications", NotificationViewSet, basename="notification")
-router.register("points", PointsViewSet, basename="points")
+
+router = DefaultRouter()
+for prefix, viewset, name in (
+    ("classrooms", ClassroomViewSet, "classroom"),
+    ("modules", ModuleViewSet, "module"),
+    ("lessons", LessonViewSet, "lesson"),
+    ("quizzes", QuizViewSet, "quiz"),
+    ("attempts", AttemptViewSet, "attempt"),
+    ("challenges", ChallengeViewSet, "challenge"),
+    ("submissions", SubmissionViewSet, "submission"),
+    ("notifications", NotificationViewSet, "notification"),
+    ("points", PointsViewSet, "points"),
+):
+    viewset.lookup_value_regex = r"[0-9]{1,19}"
+    router.register(prefix, viewset, basename=name)
 
 urlpatterns = [
     path("analytics/student/", StudentDashboard.as_view(), name="student-dashboard"),
@@ -61,4 +71,5 @@ urlpatterns = [
     ),
     path("docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger"),
     path("", include(router.urls)),
+    re_path(r"^.+/$", api_not_found),
 ]

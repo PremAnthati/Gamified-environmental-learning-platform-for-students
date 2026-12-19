@@ -134,3 +134,31 @@ def test_concurrent_approval_awards_once(transactional_db):
     assert PointsTransaction.objects.get().points == 30
     assert Review.objects.count() == 1
     assert Notification.objects.count() == 1
+
+
+def test_rejection_preserves_snapshot_and_does_not_award(
+    school, challenge, evidence_file
+):
+    url = f"/api/v1/challenges/{challenge.pk}/submit/"
+    submission = school["client"].post(
+        url, {"evidence": evidence_file}, format="multipart"
+    )
+    assert submission.status_code == 201
+    challenge_url = f"/api/v1/challenges/{challenge.pk}/"
+    res = school["educator"].patch(challenge_url, {"reward": 90}, format="json")
+    assert res.status_code == 200
+    assert (
+        school["educator"]
+        .patch(challenge_url, {"cadence": "weekly"}, format="json")
+        .status_code
+        == 400
+    )
+    root = f"/api/v1/submissions/{submission.json()['id']}/"
+    reviewed = school["educator"].post(
+        f"{root}review/", {"decision": "rejected", "remarks": "Evidence incomplete."}
+    )
+    assert reviewed.status_code == 200
+    assert reviewed.json()["status"] == "rejected"
+    assert reviewed.json()["reward"] == 40
+    assert Notification.objects.get().review.remarks == "Evidence incomplete."
+    assert not PointsTransaction.objects.exists()

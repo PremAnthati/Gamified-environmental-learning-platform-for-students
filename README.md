@@ -1,43 +1,112 @@
 # Prakruthi
 
-Prakruthi helps students learn practical environmental concepts and record activities such as conservation and waste reduction. The development preview includes a legacy activity catalog, submission history, an avatar selector, and historical progress and scores. New preview submissions are pending and earn no points. Classroom assignment, verified rewards, and the React client are scheduled in the project plan.
+Prakruthi is an environmental learning platform for students and educators. Students read lessons, take quizzes, submit evidence of environmental activities, and track their progress. Teachers manage classrooms and verify submissions. Administrators manage content, user roles, moderation, and audit history.
 
-## Run locally with Docker Compose
+The project addresses a common classroom problem. It is easy to assign an environmental activity and hard to keep self-reports, evidence, teacher decisions, and rewards consistent across several tools. Prakruthi records each step and distinguishes reported activity from verified work.
 
-Requires Docker Engine or Docker Desktop with Compose.
+![Prakruthi landing page](docs/screenshots/landing.png)
 
-1. Copy `.env.example` to `.env` and set a password for the local PostgreSQL instance.
-2. Run `docker compose up --build`. The web service applies migrations after PostgreSQL becomes reachable.
-3. Open `http://localhost:8000/` and register a local account. On a fresh database the task catalog is empty.
-4. Use `docker compose exec web python manage.py createsuperuser` and sign in at `/admin/` to add tasks to the local catalog.
+![Student dashboard after a quiz and approved submission](docs/screenshots/student-dashboard.png)
 
-The database is stored in a named volume. `docker compose down` stops the services and retains the volume.
+## Local setup
 
-## Run migrations and tests without Docker
+1. Copy `.env.example` to `.env`. Set a local `POSTGRES_PASSWORD` and a unique `DJANGO_SECRET_KEY`.
+2. Run `docker compose up --build`, then open [Prakruthi on localhost](http://localhost:8000/).
+3. Register a new student. The development server prints verification and password reset emails to `docker compose logs web`. Treat the development log as sensitive.
 
-Use Python 3.13 and PostgreSQL 14 or later. Create a local database and a development role that can create the disposable pytest database.
+Compose starts PostgreSQL, applies migrations, and installs six introductory modules and the badge catalog. The database uses a named volume. `docker compose down` retains that volume.
+
+To create a development-only demo classroom with student, teacher, administrator and active challenge, run the command below. Pass the password from your shell environment. The command refuses to replace existing demo accounts.
+
+```sh
+read -r -s PRAKRUTHI_DEMO_PASSWORD
+export PRAKRUTHI_DEMO_PASSWORD
+docker compose exec -e PRAKRUTHI_DEMO_PASSWORD web python manage.py seed_demo
+```
+
+Sign in with `demo-student`, `demo-teacher`, or `demo-admin`. For regular setup, use `python manage.py createsuperuser` and assign trusted staff to the `Teachers` group in Django admin. Public registration creates student accounts only.
+
+## Stack and architecture
+
+- Python 3.13, Django 5.2 LTS, Django REST Framework, Psycopg and PostgreSQL 16 in Compose
+- React, TypeScript, Tailwind CSS and Vite
+- Django sessions, CSRF-protected requests, private evidence, and role-based access
+- Pytest, pytest-django, React Testing Library, Playwright, Docker and GitHub Actions
+
+```mermaid
+flowchart LR
+    Browser["React browser client"] -->|Session and CSRF| API["Django REST /api/v1"]
+    Staff["Administrator"] --> Admin["Django admin"]
+    subgraph Django["Django modular monolith"]
+      API --> Domain["Accounts, classrooms, learning, quizzes and challenges"]
+      Domain --> Rewards["Review audit, points ledger and notifications"]
+      Admin --> Domain
+      API --> Analytics["Analytics and rankings"]
+    end
+    Domain --> Database[("PostgreSQL")]
+    Rewards --> Database
+    Analytics --> Database
+    Domain --> SMTP["SMTP mail delivery"]
+```
+
+```mermaid
+erDiagram
+    USER ||--o| ACCOUNT : verifies
+    USER ||--o{ MEMBERSHIP : joins
+    CLASSROOM ||--o{ MEMBERSHIP : includes
+    CLASSROOM ||--o{ MODULE_ASSIGNMENT : assigns
+    MODULE ||--o{ MODULE_ASSIGNMENT : assigned
+    MODULE ||--o{ LESSON : contains
+    USER ||--o{ LESSON_COMPLETION : records
+    LESSON ||--o{ LESSON_COMPLETION : tracked
+    MODULE ||--o{ QUIZ : assesses
+    QUIZ ||--o{ QUESTION : contains
+    QUESTION ||--o{ CHOICE : offers
+    QUIZ ||--o{ ATTEMPT : receives
+    USER ||--o{ ATTEMPT : submits
+    ATTEMPT ||--|{ ANSWER : contains
+    CLASSROOM o|--o{ CHALLENGE : hosts
+    CHALLENGE ||--o{ SUBMISSION : receives
+    USER ||--o{ SUBMISSION : submits
+    SUBMISSION ||--|| EVIDENCE : stores
+    SUBMISSION ||--o| REVIEW : verified_by
+    REVIEW ||--o| NOTIFICATION : creates
+    SUBMISSION o|--o| POINTS_TRANSACTION : may_award
+    QUIZ o|--o{ POINTS_TRANSACTION : may_award
+    USER ||--o{ POINTS_TRANSACTION : earns
+    USER ||--o{ ACHIEVEMENT : earns
+    BADGE ||--o{ ACHIEVEMENT : identifies
+```
+
+## API and tests
+
+OpenAPI is served at `/api/v1/schema/`, with Swagger at `/api/v1/docs/`. The app serves the React build and API from the same origin. Liveness and PostgreSQL readiness are available at `/health/live/` and `/health/ready/`.
+
+For a native setup, create a PostgreSQL database and configure `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, and `POSTGRES_PORT`. Use a test database role with permission to create a disposable database.
 
 ```sh
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install --require-hashes -r requirements/dev.txt
-```
-
-Set `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` and `POSTGRES_PORT` for your database. Django defaults to `prakruthi` for the database and role, and `127.0.0.1:5432` for the address.
-
-```sh
 python manage.py migrate
+python manage.py seed_curriculum
 python manage.py makemigrations --check --dry-run
-python -m pytest
+python -m pytest --cov --cov-fail-under=80
+npm --prefix frontend ci
+npm --prefix frontend test
+npm --prefix frontend run build
 python manage.py runserver
 ```
 
-## Architecture and operations
+To run Playwright, install Chromium with `cd frontend && npx playwright install chromium`. Run `seed_demo` in a fresh local database and set the same `PRAKRUTHI_DEMO_PASSWORD` in the Playwright shell. With Django serving the built client, run `npm run test:e2e` from `frontend/`. Set `PLAYWRIGHT_BASE_URL` if the server uses a different address.
 
-Django and Django REST Framework run in one process and use PostgreSQL via Psycopg. The existing Django ORM models and migrations preserve the legacy data shape. The preview serves the HTML and API from one origin. `/health/live/` probes the process and `/health/ready/` probes database connectivity. Readiness does not check migration state.
+## Operations and evaluation
 
-- [Baseline audit and phased implementation plan](docs/audit.md)
-- [PostgreSQL migration, backup, restore and deployment settings](docs/database.md)
-- [Architecture decision on PostgreSQL and compatibility](docs/adr/0001-postgresql-and-legacy-data.md)
+- [Baseline audit and implementation stages](docs/audit.md)
+- [PostgreSQL transfer, backup and recovery](docs/database.md)
+- [Deployment and security assessment](docs/deployment.md)
+- [Measured performance](docs/performance.md)
+- [Database migration decision](docs/adr/0001-postgresql-and-legacy-data.md) and [verification design](docs/adr/0002-verification-and-points.md)
+- [Resume bullets and interview preparation](docs/portfolio.md)
 
-Phase 1 is a local preview and deployment foundation. Production settings expose the Django admin and health checks. Public learner access, OpenAPI docs, screenshots, performance results, and production deployment are later milestones.
+Future work includes content versioning, institution-configurable retention and time zones, shared distributed rate limiting, and performance testing on representative school-sized data.

@@ -14,9 +14,11 @@ services:
       retries: 12
   web:
     build: .
-    command: ["sh", "-c", "python manage.py migrate --noinput && exec python manage.py runserver 0.0.0.0:8000 --noreload"]
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py seed_curriculum && exec python manage.py runserver 0.0.0.0:8000 --noreload"]
     environment:
       POSTGRES_HOST: db
+      PUBLIC_APP_URL: http://localhost:8000
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
       POSTGRES_DB: ${POSTGRES_DB:-prakruthi}
       POSTGRES_USER: ${POSTGRES_USER:-prakruthi}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
